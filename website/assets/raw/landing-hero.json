@@ -1,14 +1,14 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-12-02T03:10:13.470Z",
-  "commit": "5e4e85008aa11cbbafc50c1868f08304f3ff607c",
+  "renderedAt": "2026-12-02T03:18:13.054Z",
+  "commit": "15ca225a562e6b4ebdc4aa2d99d4f45fa2d9a7d8",
   "chromium": "159.0.8154.6",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
   "recipeSha256": "74a442a54b0ff694c459e0a1fcdc0d08e36b95b1d62869d266e9842c17fa390d",
   "fixtureSha256": {
     "stereo": "102727dee4e7068a6daa6ee168650c25032422f6d81fc42dda89cadaa7bb503b",
-    "7.1.4": "e2a203d6667aa9e98d1734baa357f31b49f8a8844aae3755fa89bdafb47911b7"
+    "7.1.4": "aaa045ff87b55c1da0e3a39511a3af536e1bca66e85acd88ed5ccd758a1c571b"
   },
   "image": "landing-hero",
   "scene": "workspace-shell",
@@ -16,6 +16,6 @@
   "interfaceSize": "default",
   "width": 1600,
   "height": 1000,
-  "rawSha256": "dde9ea4880c355b315f0c376333b5d50f5616d7c581126ec4dd1afc182ade5a5",
-  "sha256": "e98dae1cf49f8a66e635fece664d4649522f12a2ed528dead544e90d144c3c2a"
+  "rawSha256": "2f08117b246a94ba440de0afa4cc4372de00e32b2c60b584cc7dda0ea665a0ea",
+  "sha256": "b4493fd65f8ad7c07b44beb2ab0ecf9e669ca50caf4f26e849fe1be310dbbd46"
 }
