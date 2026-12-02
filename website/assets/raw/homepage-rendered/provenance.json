@@ -1,14 +1,14 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-11-06T16:39:53.281Z",
-  "commit": "00997bff023f153ee9195460a3ec1cbce0ae70d0",
-  "chromium": "156.0.8078.4",
+  "renderedAt": "2026-12-02T04:29:24.257Z",
+  "commit": "e6cbecd435da935292608ed9e2b0442f11fe94e0",
+  "chromium": "159.0.8154.6",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
-  "recipeSha256": "de02bbae8610ea93f96bc087efa03d77d1f9adbb99740761c08e8a537987f9b5",
+  "recipeSha256": "74a442a54b0ff694c459e0a1fcdc0d08e36b95b1d62869d266e9842c17fa390d",
   "fixtureSha256": {
-    "stereo": "434c803b1b8e93670fa54604de9393d67bc2bf4cc8184ae2765958c7c00b7eac",
-    "7.1.4": "c487d974cd7c49b7d62e402872a504f7759ae4edc6e91c6bda2cabe45767b828"
+    "stereo": "102727dee4e7068a6daa6ee168650c25032422f6d81fc42dda89cadaa7bb503b",
+    "7.1.4": "aaa045ff87b55c1da0e3a39511a3af536e1bca66e85acd88ed5ccd758a1c571b"
   },
   "images": {
     "history": {
@@ -18,7 +18,7 @@
       "snapshotOffsetSec": 22,
       "width": 1590,
       "height": 880,
-      "rawSha256": "40a493340c7e579dce2e847d49f68b298905ba0d52b7e382710f791e29ee419b"
+      "rawSha256": "cb44fdf66f87076ca6005dc3d5446e4c150418331b9bad5b2c64f62d8921d5c9"
     },
     "frequency-full": {
       "scene": "workspace",
@@ -27,7 +27,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "ea1a413db14c470bf0caab1adbceda4a433a3a8c6814431ef8fa49a7a1f6f924"
+      "rawSha256": "ea1ccf8055b3319750cc4f7ae93801f62ae2ac9eb4c047f3bb86072a63c5a443"
     },
     "frequency-detail": {
       "scene": "workspace",
@@ -36,7 +36,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "d0cbcac19570071da2d989a2808d80b6c1a7f2835d153c3afe2b774432fa8640"
+      "rawSha256": "f453626d15232466f75b65cbe045981a54c71bc644eb146db06a2632934a07b2"
     },
     "multichannel": {
       "scene": "workspace",
@@ -44,7 +44,7 @@
       "interfaceSize": "large",
       "width": 1590,
       "height": 795,
-      "rawSha256": "36fc2d913b004f2ae4c2e25d42a0a6b4108e63c86d9cbd56924619de09f87cdd"
+      "rawSha256": "a8fd0bee025d5ba841b085c3f145b7c95c353693253031c9d5d9034445665f61"
     },
     "rules-editor": {
       "scene": "workspace",
@@ -52,7 +52,7 @@
       "interfaceSize": "default",
       "width": 560,
       "height": 500,
-      "rawSha256": "50fbb5181a1f5030646941a948aca2b4d62b0a0c3192cd94e92e8f19aabde525"
+      "rawSha256": "539c5e424a18b496b25f1f78caa898489eec0acc10160e16b3ce69ec88ba2120"
     }
   }
 }
