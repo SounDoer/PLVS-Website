@@ -1,21 +1,21 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-11-06T16:39:53.281Z",
-  "commit": "00997bff023f153ee9195460a3ec1cbce0ae70d0",
-  "chromium": "156.0.8078.4",
+  "renderedAt": "2026-12-02T03:10:13.470Z",
+  "commit": "5e4e85008aa11cbbafc50c1868f08304f3ff607c",
+  "chromium": "159.0.8154.6",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
-  "recipeSha256": "de02bbae8610ea93f96bc087efa03d77d1f9adbb99740761c08e8a537987f9b5",
+  "recipeSha256": "74a442a54b0ff694c459e0a1fcdc0d08e36b95b1d62869d266e9842c17fa390d",
   "fixtureSha256": {
-    "stereo": "434c803b1b8e93670fa54604de9393d67bc2bf4cc8184ae2765958c7c00b7eac",
-    "7.1.4": "c487d974cd7c49b7d62e402872a504f7759ae4edc6e91c6bda2cabe45767b828"
+    "stereo": "102727dee4e7068a6daa6ee168650c25032422f6d81fc42dda89cadaa7bb503b",
+    "7.1.4": "e2a203d6667aa9e98d1734baa357f31b49f8a8844aae3755fa89bdafb47911b7"
   },
   "image": "landing-hero",
   "scene": "workspace-shell",
-  "fixture": "stereo",
+  "fixture": "7.1.4",
   "interfaceSize": "default",
   "width": 1600,
   "height": 1000,
-  "rawSha256": "98f0911e9b4d42b80422beaa61246ae13739b67c759e3b85b542978e833589b9",
-  "sha256": "dd151960d0f46b4acb856951e0b17e2bd513e9a5d5dfcadfc335ef003d9d0186"
+  "rawSha256": "dde9ea4880c355b315f0c376333b5d50f5616d7c581126ec4dd1afc182ade5a5",
+  "sha256": "e98dae1cf49f8a66e635fece664d4649522f12a2ed528dead544e90d144c3c2a"
 }
