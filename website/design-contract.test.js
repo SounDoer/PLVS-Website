@@ -115,6 +115,27 @@ function normalizeZeroDimensions(value) {
 }
 
 describe("public website design contract", () => {
+  it.each([
+    ["--color-muted", "--color-surface"],
+    ["--color-page", "--color-action"],
+    ["--color-page", "--color-action-hover"],
+    ["--color-page", "--color-action-pressed"],
+  ])("keeps normal text on %s / %s at 4.5:1 contrast or higher", (foreground, background) => {
+    function luminance(role) {
+      const value = declarations.find((d) => d.path === tokenPath && d.property === role)?.value;
+      expect(value, role).toMatch(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i);
+      const hex = value.length === 4 ? value.slice(1).replace(/./g, "$&$&") : value.slice(1);
+      const [red, green, blue] = hex.match(/../g).map((pair) => {
+        const channel = parseInt(pair, 16) / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    }
+    const a = luminance(foreground);
+    const b = luminance(background);
+    expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("keeps shared token definitions in the shared stylesheet", () => {
     expect(shared.size).toBeGreaterThan(0);
     expect(declarations.filter((d) => d.path !== tokenPath && shared.has(d.property))).toEqual([]);
