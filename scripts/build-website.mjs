@@ -65,10 +65,15 @@ async function replaceDirectory(staging, output) {
 }
 
 export function withAnalytics(html, policyBody) {
-  if (!policyBody.includes('<h2 id="release-analytics">Website Analytics</h2>') ||
-      !policyBody.includes("plvs-api.soundoer.com")) return html;
-  return html.replace("</body>",
-    '<script defer src="/assets/release-events.js"></script>\n  </body>');
+  if (
+    !policyBody.includes('<h2 id="release-analytics">Website Analytics</h2>') ||
+    !policyBody.includes("plvs-api.soundoer.com")
+  )
+    return html;
+  return html.replace(
+    "</body>",
+    '<script defer src="/assets/release-events.js"></script>\n  </body>',
+  );
 }
 
 export function pinHomepageRelease(html, { productVersion, releaseAssets }) {
@@ -125,11 +130,16 @@ export async function buildWebsite({
     throw new Error("Expected a version 1 PLVS website input bundle");
   }
   const guideDirectory = join(inputs, "guide");
-  const review = catalogueReviewDirectory ? resolve(catalogueReviewDirectory) : null;
+  const review = catalogueReviewDirectory
+    ? resolve(catalogueReviewDirectory)
+    : null;
   const catalogueManifest = review
     ? JSON.parse(await readFile(join(review, "manifest.json"), "utf8"))
     : manifest;
-  if (catalogueManifest.schemaVersion !== 1 || !Array.isArray(catalogueManifest.listings)) {
+  if (
+    catalogueManifest.schemaVersion !== 1 ||
+    !Array.isArray(catalogueManifest.listings)
+  ) {
     throw new Error("Expected a version 1 Catalogue review bundle");
   }
   const catalogueDirectory = join(review ?? inputs, "catalogue");
@@ -174,7 +184,10 @@ export async function buildWebsite({
     const policyTemplate = await readFile(policyPage, "utf8");
     const policyBody = await readFile(join(inputs, "policy.html"), "utf8");
     // An older policy bundle must never activate collection on the homepage.
-    await writeFile(homepage, withAnalytics(await readFile(homepage, "utf8"), policyBody));
+    await writeFile(
+      homepage,
+      withAnalytics(await readFile(homepage, "utf8"), policyBody),
+    );
     const policyPlaceholder = "<!-- PRIVACY_POLICY -->";
     if (
       policyTemplate.split(policyPlaceholder).length !== 2 ||
@@ -193,6 +206,31 @@ export async function buildWebsite({
       siteDirectory: staging,
       websiteDirectory: website,
     });
+    await cp(
+      join(root, "node_modules/qrcode-generator/dist/qrcode.mjs"),
+      join(staging, "analytics/qr.js"),
+    );
+    if (
+      policyBody.includes('id="campaign-links"') &&
+      policyBody.includes("plvs-api.soundoer.com")
+    ) {
+      for (const [dir, destination] of [
+        ["docs", "d"],
+        ["sharesets", "s"],
+      ]) {
+        const file = join(staging, dir, "index.html");
+        const html = await readFile(file, "utf8");
+        if (!html.includes("</body>"))
+          throw Error("Missing campaign landing page body");
+        await writeFile(
+          file,
+          html.replace(
+            "</body>",
+            `<script defer data-tag="v${manifest.productVersion}" data-destination="${destination}" src="/assets/release-events.js"></script></body>`,
+          ),
+        );
+      }
+    }
     await rm(join(staging, "docs", "template.html"));
     const validation = await validateWebsite(staging);
     await replaceDirectory(staging, output);

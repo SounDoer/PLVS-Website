@@ -58,6 +58,7 @@ h2 {
   letter-spacing: var(--tracking-heading);
 }
 input,
+textarea,
 button,
 select {
   font: inherit;
@@ -133,6 +134,86 @@ td:last-child {
 }
 tr:hover {
   background: var(--color-selected-surface);
+}
+#reports nav {
+  margin: var(--space-5) 0;
+}
+#reports [aria-pressed="true"],
+#saveLink {
+  background: var(--color-link);
+  color: var(--color-page);
+  border-color: var(--color-link);
+  font-weight: var(--weight-heading);
+}
+.link-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+.link-grid > div,
+#savedLinks {
+  max-height: none;
+  overflow: visible;
+  min-width: 0;
+}
+.fields select,
+.link-grid textarea,
+#saveLink {
+  width: 100%;
+  margin: var(--space-2) 0 var(--space-4);
+}
+.link-grid textarea {
+  resize: vertical;
+}
+#qr {
+  width: min(100%, 216px);
+  margin: var(--space-5) auto;
+  image-rendering: pixelated;
+}
+#qr:not([hidden]) {
+  display: block;
+}
+#linkUrl {
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+.preview .row button {
+  flex: auto;
+}
+#saveLink {
+  margin-top: var(--space-4);
+}
+#linkMessage,
+#savedLinks article > b {
+  color: var(--color-link);
+}
+#builder button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+#savedLinks article {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  border-top: var(--border-width) solid var(--color-divider);
+  padding: var(--space-4) 0;
+  overflow-wrap: anywhere;
+}
+#savedLinks article > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+#savedLinks p {
+  margin: var(--space-1) 0;
+}
+#savedLinks span {
+  white-space: pre-wrap;
+}
+@media (max-width: 800px) {
+  .link-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 #trend svg {
   width: 100%;

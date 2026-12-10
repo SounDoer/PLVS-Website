@@ -81,6 +81,7 @@ function render(r) {
     ...r.releases.map((x) => new Option(x.tag, x.tag)),
   );
   el("version").value = r.active.tag;
+  window.linkBuilder?.releases(r.releases);
   el("updated").textContent =
     "Published " +
     date(r.active.published) +
@@ -160,6 +161,7 @@ function render(r) {
   );
 }
 function logout() {
+  window.linkBuilder?.reset();
   current?.abort();
   token = "";
   el("token").value = "";

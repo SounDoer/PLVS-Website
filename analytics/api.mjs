@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { timingSafeEqual } from "node:crypto";
-import { record, report } from "./store.mjs";
+import { record, report, listLinks, saveLink } from "./store.mjs";
 
 const origin = "https://plvs.soundoer.com";
 export function api(db, secret, enabled = false) {
@@ -24,7 +24,13 @@ export function api(db, secret, enabled = false) {
       if (req.method === "OPTIONS") return send(204);
       try {
         const url = new URL(req.url, "http://localhost");
-        if (req.method === "GET" && url.pathname === "/analytics/report") {
+        const links =
+          req.url === "/analytics/links" &&
+          ["GET", "POST"].includes(req.method);
+        if (
+          links ||
+          (req.method === "GET" && url.pathname === "/analytics/report")
+        ) {
           const auth = Buffer.from(req.headers.authorization || "");
           const expected = Buffer.from("Bearer " + secret);
           if (
@@ -32,6 +38,24 @@ export function api(db, secret, enabled = false) {
             !timingSafeEqual(auth, expected)
           )
             return send(401);
+          if (links) {
+            if (req.method === "POST") {
+              const body = [];
+              let size = 0;
+              for await (const chunk of req) {
+                size += chunk.length;
+                if (size > 8192) return send(413);
+                body.push(chunk);
+              }
+              const status = saveLink(
+                db,
+                JSON.parse(Buffer.concat(body).toString()),
+                Date.now(),
+              );
+              if (status !== 200) return send(status);
+            }
+            return send(200, listLinks(db, Date.now()));
+          }
           return send(200, report(db, Date.now(), url.searchParams.get("tag")));
         }
         if (

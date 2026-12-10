@@ -28,6 +28,7 @@ export async function collect(db, get = github) {
   const now = Date.now();
   snapshot(db, rows.values(), now);
   db.prepare("DELETE FROM events WHERE bucket<?").run(now - 90 * day);
+  db.prepare("DELETE FROM link_counts WHERE bucket<?").run(now - 90 * day);
   db.prepare("DELETE FROM traffic WHERE at<?").run(now - 365 * day);
   console.log("Release snapshot", new Date(now).toISOString(), rows.size);
 }

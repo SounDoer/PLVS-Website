@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/assets/site-tokens.css" />
     <link rel="stylesheet" href="./dashboard.css" />
     <script defer src="./dashboard.js"></script>
+    <script defer src="./links.js"></script>
   </head>
   <body>
     <header>
@@ -37,52 +38,152 @@
       </form>
       <p role="status" id="status"></p>
       <div id="reports" hidden>
-        <div class="row">
-          <h1>Release Overview</h1>
-          <select aria-label="release" id="version"></select
-          ><button id="refresh">Refresh</button>
+        <nav class="row" aria-label="analytics">
+          <button id="overviewTab" aria-pressed="true">Overview</button>
+          <button id="linksTab" aria-pressed="false">Link Builder</button>
+        </nav>
+        <div id="builder" hidden>
+          <div class="row">
+            <h1>Link Builder</h1>
+            <button id="newLink">New Link</button>
+          </div>
+          <section class="link-grid">
+            <div class="fields">
+              <label
+                >Destination<select id="destination">
+                  <option value="h">Homepage</option>
+                  <option value="d">Documentation</option>
+                  <option value="s">Sharesets</option>
+                </select></label
+              >
+              <label
+                >Source<select id="source">
+                  <option value="bilibili">Bilibili</option>
+                  <option value="wechat">WeChat</option>
+                  <option value="newsletter">Newsletter</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="zhihu">Zhihu</option>
+                  <option value="feishu">Feishu</option>
+                  <option value="reddit">Reddit</option>
+                  <option value="github">GitHub</option>
+                  <option value="v2ex">V2EX</option>
+                  <option value="">Custom</option>
+                </select></label
+              >
+              <label hidden id="customLabel"
+                >Custom Source<input
+                  id="customSource"
+                  maxlength="48"
+                  placeholder="audio_forum"
+              /></label>
+              <label>Campaign<select id="campaign"></select></label>
+              <label hidden id="campaignLabel"
+                >Custom Campaign<input
+                  id="customCampaign"
+                  maxlength="48"
+                  placeholder="winter_launch"
+              /></label>
+              <label
+                >Content (Optional)<input
+                  id="contentTag"
+                  placeholder="episode_01"
+                  maxlength="48"
+              /></label>
+              <p>
+                Use letters A–Z, digits, hyphens or underscores in public tags.
+                A campaign label does not pin the download version.
+              </p>
+              <label
+                >Private Name<input
+                  id="linkName"
+                  maxlength="100"
+                  placeholder="Defaults to source and campaign"
+              /></label>
+              <label
+                >Private Notes<textarea
+                  id="linkNotes"
+                  rows="2"
+                  maxlength="500"
+                ></textarea>
+              </label>
+            </div>
+            <div class="preview">
+              <small>PUBLIC LINK</small>
+              <canvas id="qr" aria-label="link qr code"></canvas>
+              <textarea
+                readonly
+                aria-label="generated url"
+                id="linkUrl"
+                rows="4"
+              ></textarea>
+              <div class="row">
+                <button id="copyLink">Copy Link</button
+                ><button id="downloadQR">Download QR Code</button>
+              </div>
+              <button id="saveLink">Save Link</button>
+              <p id="linkMessage" role="status"></p>
+            </div>
+          </section>
+          <section>
+            <div class="row">
+              <h2>Saved Links</h2>
+              <button id="reloadLinks">Refresh</button>
+            </div>
+            <p>
+              Last 90 days across releases, starting when saved. Clicks count
+              package links, not completed downloads.
+            </p>
+            <div id="savedLinks"></div>
+          </section>
         </div>
-        <p id="updated"></p>
-        <section>
-          <small>PACKAGE DOWNLOADS</small><strong id="count"></strong>
-          <p>
-            Includes update archives. Excludes manifests and unclassified files.
-            Counts do not measure installations.
-          </p>
-          <div id="files"></div>
-        </section>
-        <section>
-          <h2>Download History</h2>
-          <p>
-            Hourly changes for up to 744 observations. Gaps and asset changes
-            have no estimated increment.
-          </p>
-          <div id="trend" aria-hidden="true"></div>
-          <div id="history"></div>
-        </section>
-        <section>
-          <h2>Website Channels</h2>
-          <p>
-            Last 30 days · Homepage views and clicks only. Direct GitHub
-            downloads have no channel attribution.
-          </p>
-          <div id="channels"></div>
-        </section>
-        <section>
-          <h2>Release Comparison</h2>
-          <p>
-            First observation within an hour after each milestone. A dash means
-            no comparable snapshot. An asterisk indicates a file change or
-            counter reset.
-          </p>
-          <div id="versions"></div>
-        </section>
-        <section>
-          <h2>Repository Traffic</h2>
-          <p id="trafficNote"></p>
-          <div id="traffic"></div>
-          <div id="paths"></div>
-        </section>
+        <div id="overview">
+          <div class="row">
+            <h1>Release Overview</h1>
+            <select aria-label="release" id="version"></select
+            ><button id="refresh">Refresh</button>
+          </div>
+          <p id="updated"></p>
+          <section>
+            <small>PACKAGE DOWNLOADS</small><strong id="count"></strong>
+            <p>
+              Includes update archives. Excludes manifests and unclassified
+              files. Counts do not measure installations.
+            </p>
+            <div id="files"></div>
+          </section>
+          <section>
+            <h2>Download History</h2>
+            <p>
+              Hourly changes for up to 744 observations. Gaps and asset changes
+              have no estimated increment.
+            </p>
+            <div id="trend" aria-hidden="true"></div>
+            <div id="history"></div>
+          </section>
+          <section>
+            <h2>Website Channels</h2>
+            <p>
+              Last 30 days · Landing views and package clicks. Direct GitHub
+              downloads have no channel attribution.
+            </p>
+            <div id="channels"></div>
+          </section>
+          <section>
+            <h2>Release Comparison</h2>
+            <p>
+              First observation within an hour after each milestone. A dash
+              means no comparable snapshot. An asterisk indicates a file change
+              or counter reset.
+            </p>
+            <div id="versions"></div>
+          </section>
+          <section>
+            <h2>Repository Traffic</h2>
+            <p id="trafficNote"></p>
+            <div id="traffic"></div>
+            <div id="paths"></div>
+          </section>
+        </div>
       </div>
     </main>
   </body>

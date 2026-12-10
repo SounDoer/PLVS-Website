@@ -2,12 +2,21 @@
 (() => {
   if (
     location.origin !== "https://plvs.soundoer.com" ||
-    !release ||
     navigator.globalPrivacyControl ||
     navigator.doNotTrack === "1"
   )
     return;
   const query = new URLSearchParams(location.search);
+  const pageTag = document.currentScript?.dataset.tag;
+  const home = !pageTag;
+  const link = query.get("utm_id");
+  const tagged = /^[hds][a-f0-9]{16}$/.test(link || "");
+  if (home && !release) return;
+  if (
+    !home &&
+    (!tagged || link[0] !== document.currentScript.dataset.destination)
+  )
+    return;
   function field(key, fallback) {
     const value = query.get("utm_" + key);
     if (key === "campaign" && /^v\d{1,6}\.\d{1,6}\.\d{1,6}$/i.test(value || ""))
@@ -36,7 +45,8 @@
     return "unknown";
   }
   const base = {
-    tag: release.tag,
+    tag: home ? release.tag : pageTag,
+    ...(tagged ? { link } : {}),
     source: field("source", referral()),
     campaign: field("campaign", "-"),
     content: field("content", "-"),
@@ -61,6 +71,20 @@
     );
     if (target) send(target);
   }
+  if (!home) {
+    // Carry only validated campaign fields to the homepage, never a visitor ID.
+    for (const anchor of document.querySelectorAll("a[href]")) {
+      const url = new URL(anchor.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== "/") continue;
+      url.searchParams.set("utm_id", link);
+      for (const key of ["source", "campaign", "content"]) {
+        if (base[key] !== "-") url.searchParams.set("utm_" + key, base[key]);
+      }
+      anchor.href = url.href;
+    }
+    send("visit");
+    return;
+  }
   document.addEventListener("click", click, { passive: true });
   document.addEventListener(
     "auxclick",
@@ -69,5 +93,5 @@
     },
     { passive: true },
   );
-  send("visit");
+  if (!tagged || link[0] === "h") send("visit");
 })();

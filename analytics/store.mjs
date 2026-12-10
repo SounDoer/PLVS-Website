@@ -23,6 +23,9 @@ export function open(path) {
  CREATE TABLE IF NOT EXISTS samples(at INTEGER,asset INTEGER,n INTEGER,PRIMARY KEY(asset,at)) WITHOUT ROWID;
  CREATE TABLE IF NOT EXISTS totals(rid INTEGER,at INTEGER,n INTEGER,changed INTEGER,PRIMARY KEY(rid,at)) WITHOUT ROWID;
  CREATE TABLE IF NOT EXISTS traffic(at INTEGER PRIMARY KEY,body TEXT);
+ CREATE TABLE IF NOT EXISTS links(id TEXT PRIMARY KEY,created INTEGER,name TEXT,notes TEXT,source TEXT,campaign TEXT,content TEXT);
+ CREATE TABLE IF NOT EXISTS link_counts(id TEXT,bucket INTEGER,target TEXT,n INTEGER,
+ PRIMARY KEY(id,bucket,target)) WITHOUT ROWID;
  CREATE TABLE IF NOT EXISTS events(bucket INTEGER,tag TEXT,source TEXT,campaign TEXT,content TEXT,target TEXT,n INTEGER,
  PRIMARY KEY(bucket,tag,source,campaign,content,target)) WITHOUT ROWID;`);
   return db;
@@ -135,9 +138,69 @@ export function record(db, event, now) {
     !db.prepare("SELECT 1 FROM releases WHERE tag=?").get(tag)
   )
     return false;
+  const bucket = Math.floor(now / hour) * hour;
+  const id = event.link;
+  if (id !== undefined) {
+    if (typeof id !== "string" || !linkPattern.test(id)) return false;
+    db.prepare(
+      `INSERT INTO link_counts
+      SELECT id,?,?,1 FROM links WHERE id=? AND source=? AND campaign=? AND content=?
+      ON CONFLICT DO UPDATE SET n=n+1`,
+    ).run(bucket, target, id, source, campaign, content);
+  }
   db.prepare(
     `INSERT INTO events VALUES(?,?,?,?,?,?,1)
  ON CONFLICT DO UPDATE SET n=n+1`,
   ).run(Math.floor(now / hour) * hour, tag, source, campaign, content, target);
   return true;
+}
+
+const linkPattern = /^[hds][a-f0-9]{16}$/;
+export function listLinks(db, now) {
+  return db
+    .prepare(
+      `SELECT l.*,coalesce(sum(CASE WHEN c.target='visit' THEN c.n ELSE 0 END),0) views,
+    coalesce(sum(CASE WHEN c.target!='visit' THEN c.n ELSE 0 END),0) clicks
+    FROM links l LEFT JOIN link_counts c ON c.id=l.id AND c.bucket>=?
+    GROUP BY l.id ORDER BY l.created DESC`,
+    )
+    .all(Math.floor(now / hour) * hour - 2159 * hour);
+}
+export function saveLink(db, input, now) {
+  if (!input || typeof input.id !== "string" || !linkPattern.test(input.id))
+    return 400;
+  const { id, name, notes, source, campaign, content } = input;
+  if (input.remove === true) {
+    db.exec("BEGIN");
+    try {
+      db.prepare("DELETE FROM link_counts WHERE id=?").run(id);
+      db.prepare("DELETE FROM links WHERE id=?").run(id);
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+    return 200;
+  }
+  if (
+    typeof name !== "string" ||
+    !name.trim() ||
+    name.length > 100 ||
+    typeof notes !== "string" ||
+    notes.length > 500 ||
+    ![source, content].every(
+      (x) => typeof x === "string" && /^[a-z0-9_-]{1,48}$/.test(x),
+    ) ||
+    typeof campaign !== "string" ||
+    !/^(?:[a-z0-9_-]{1,48}|v\d{1,6}\.\d{1,6}\.\d{1,6})$/.test(campaign)
+  )
+    return 400;
+  const result = db
+    .prepare(
+      `INSERT INTO links VALUES(?,?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes
+    WHERE source=excluded.source AND campaign=excluded.campaign AND content=excluded.content`,
+    )
+    .run(id, now, name.trim(), notes.trim(), source, campaign, content);
+  return result.changes ? 200 : 409;
 }

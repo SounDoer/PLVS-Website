@@ -41,6 +41,17 @@ the owner token on every report request. CORS alone provides no authentication.
 
 ## Collection and privacy
 
+The owner-only Link Builder stores a public promotion code and immutable tags
+with an editable private name and notes. Save before sharing. Each new draft
+gets a fresh code shared by all recipients. Counts span releases for 90 days.
+Deleting a saved link clears its separate counts and metadata. The URL keeps
+working and aggregate website history remains until normal expiry.
+Documentation and Sharesets landing pages only report tagged builder visits.
+Homepage links carry validated labels and the shared code in the URL. The
+homepage suppresses the second landing event and reports package clicks.
+Untagged follow-up navigation can lose attribution. No visitor storage is used.
+The static build bundles qrcode-generator locally for offline PNG rendering.
+
 - At startup and hourly, read all releases before writing one transaction.
   Stable desktop tags use vMAJOR.MINOR.PATCH. The first reading is a cumulative
   baseline. Comparisons use the first sample within one hour after the milestone.
@@ -58,7 +69,7 @@ the owner token on every report request. CORS alone provides no authentication.
   Set EVENTS=on in the deployment environment and recreate the service only
   when ready. To suspend ingestion, unset it and run docker compose up -d.
   Remove the script from the published build to stop browser requests as well.
-- The homepage sends a view or download click without changing the link.
+- The homepage sends a view or download click without changing the package link.
   The request omits cookies and referrer. GPC and DNT suppress reporting.
   No visitor IDs, unique visitor estimates or cross-page attribution are used.
   URL tags are public. Use short ASCII labels with letters, digits, underscores
