@@ -64,6 +64,13 @@ async function replaceDirectory(staging, output) {
   if (movedPrevious) await rm(backup, { recursive: true, force: true });
 }
 
+export function withAnalytics(html, policyBody) {
+  if (!policyBody.includes('<h2 id="release-analytics">Website Analytics</h2>') ||
+      !policyBody.includes("plvs-api.soundoer.com")) return html;
+  return html.replace("</body>",
+    '<script defer src="/assets/release-events.js"></script>\n  </body>');
+}
+
 export function pinHomepageRelease(html, { productVersion, releaseAssets }) {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(productVersion)) {
     throw new Error("Expected a stable PLVS product version");
@@ -166,6 +173,8 @@ export async function buildWebsite({
     const policyPage = join(staging, "privacy", "index.html");
     const policyTemplate = await readFile(policyPage, "utf8");
     const policyBody = await readFile(join(inputs, "policy.html"), "utf8");
+    // An older policy bundle must never activate collection on the homepage.
+    await writeFile(homepage, withAnalytics(await readFile(homepage, "utf8"), policyBody));
     const policyPlaceholder = "<!-- PRIVACY_POLICY -->";
     if (
       policyTemplate.split(policyPlaceholder).length !== 2 ||

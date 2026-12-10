@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://plvs-api.soundoer.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Release Analytics · PLVS</title>
+    <link rel="stylesheet" href="/assets/site-tokens.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <script defer src="./dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">PLVS</a> / Release Analytics
+      <button id="exit" hidden>Sign Out</button>
+    </header>
+    <main>
+      <form id="login" method="post">
+        <small>OWNER ACCESS</small>
+        <h1>Release Analytics</h1>
+        <label for="token">Owner token</label>
+        <input
+          id="token"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          required
+          maxlength="64"
+        />
+        <button>View Reports</button>
+        <p>The token stays in memory until you sign out or reload.</p>
+      </form>
+      <p role="status" id="status"></p>
+      <div id="reports" hidden>
+        <div class="row">
+          <h1>Release Overview</h1>
+          <select aria-label="release" id="version"></select
+          ><button id="refresh">Refresh</button>
+        </div>
+        <p id="updated"></p>
+        <section>
+          <small>PACKAGE DOWNLOADS</small><strong id="count"></strong>
+          <p>
+            Includes update archives. Excludes manifests and unclassified files.
+            Counts do not measure installations.
+          </p>
+          <div id="files"></div>
+        </section>
+        <section>
+          <h2>Download History</h2>
+          <p>
+            Hourly changes for up to 744 observations. Gaps and asset changes
+            have no estimated increment.
+          </p>
+          <div id="trend" aria-hidden="true"></div>
+          <div id="history"></div>
+        </section>
+        <section>
+          <h2>Website Channels</h2>
+          <p>
+            Last 30 days · Homepage views and clicks only. Direct GitHub
+            downloads have no channel attribution.
+          </p>
+          <div id="channels"></div>
+        </section>
+        <section>
+          <h2>Release Comparison</h2>
+          <p>
+            First observation within an hour after each milestone. A dash means
+            no comparable snapshot. An asterisk indicates a file change or
+            counter reset.
+          </p>
+          <div id="versions"></div>
+        </section>
+        <section>
+          <h2>Repository Traffic</h2>
+          <p id="trafficNote"></p>
+          <div id="traffic"></div>
+          <div id="paths"></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

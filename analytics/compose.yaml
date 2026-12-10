@@ -1,0 +1,16 @@
+name: plvs-analytics
+services:
+  api:
+    image: node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+    command: ["node", "/app/main.mjs"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    ports: ["127.0.0.1:8787:8787"]
+    environment:
+      EVENTS: ${EVENTS:-off}
+    volumes:
+      - .:/app:ro
+      - ../private:/data
