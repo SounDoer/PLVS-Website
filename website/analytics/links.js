@@ -123,7 +123,12 @@ window.linkBuilder = (() => {
       ["campaign", "customCampaign"],
     ]) {
       const select = el(name);
-      if (row) select.value = row[name];
+      if (row)
+        select.value = Array.from(select.options).some(
+          (option) => option.value === row[name],
+        )
+          ? row[name]
+          : "";
       else select.selectedIndex = 0;
       el(custom).value = select.value ? "" : row?.[name] || "";
     }
@@ -288,7 +293,16 @@ window.linkBuilder = (() => {
         new Option("No Campaign", "-"),
         new Option("Custom", ""),
       );
-      if (draft) select.value = choice;
+      if (draft) {
+        const known = Array.from(select.options).some(
+          (option) => option.value === choice,
+        );
+        select.value = known ? choice : "";
+        if (!known) {
+          el("customCampaign").value = choice;
+          el("campaignLabel").hidden = false;
+        }
+      }
     },
     reset() {
       request?.abort();
