@@ -1,14 +1,14 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-12-16T02:57:05.748Z",
-  "commit": "65a9494996065a7ed1795542cf11b71872b55783",
-  "chromium": "159.0.8154.6",
+  "renderedAt": "2026-12-25T09:19:51.923Z",
+  "commit": "19282daacc006e2113ea67aa53732b6bbb315a0d",
+  "chromium": "160.0.8195.19",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
-  "recipeSha256": "7297ffe3c6c2e591e2c3cce1021b5131e26622caa985788e6c92512f353673d5",
+  "recipeSha256": "8e493b8075e1b37a652c7f4507f1d693571528ee111d44fef8b4756c09897afa",
   "fixtureSha256": {
-    "stereo": "243ce6a3a32499d8741ed8970f826f3585eabdb7ee4ef7ed75d1f6ff2898bdfd",
-    "7.1.4": "5bb491b220bd9a6167fbdafd7d81c1975e1da3d3fed4d443d12e564e38e7b566"
+    "stereo": "0136f98a2e4009a908d0191fc7e7b10122be6de3e80af1cdfbbdc7b420d5f79a",
+    "7.1.4": "477e097453e9b364fa88a4089001b0e517250da91bcb9e4db452efbf1ebe19cf"
   },
   "image": "landing-dock",
   "scene": "dock",
@@ -16,6 +16,6 @@
   "interfaceSize": "default",
   "width": 2560,
   "height": 189,
-  "rawSha256": "b6f66d599e6f0e078acfbdb430ecfdbbe76152d209b0469f3f022ee3b536929a",
-  "sha256": "6eaa568af719d80c80a0801ea8ded18f74f9de361c1fa5f9839ed10a021db4b8"
+  "rawSha256": "a6a2ea4a3b1b6b63124d65bf75a01e8f56b4b34b5c0b7f68c3e060261a0571e2",
+  "sha256": "14b85956f78657b9fa5169f669773253cedab1a85b02242dd30d7c58374819ac"
 }
