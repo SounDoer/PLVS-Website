@@ -1,8 +1,8 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-12-25T09:19:51.923Z",
-  "commit": "19282daacc006e2113ea67aa53732b6bbb315a0d",
+  "renderedAt": "2026-12-27T12:47:21.123Z",
+  "commit": "3c16d9bc2d69267891f3843a7b659b27f385a923",
   "chromium": "160.0.8195.19",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
   "recipeSha256": "8e493b8075e1b37a652c7f4507f1d693571528ee111d44fef8b4756c09897afa",
@@ -18,7 +18,7 @@
       "snapshotOffsetSec": 22,
       "width": 1590,
       "height": 880,
-      "rawSha256": "baeab3c0ab6cca8071668f45780ebc80cbbcf6cc66793c8d7e75ac7bdf4afb1a"
+      "rawSha256": "489961d8c402febc49f15b0942798edc3adfd8b719fa83623506ed3b4f1c2e99"
     },
     "frequency-full": {
       "scene": "workspace",
@@ -27,7 +27,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "86f25b6be790478d4cddde932550641e64540d1ee318ce6b3f10066677943eac"
+      "rawSha256": "461e9475c52bfdb013384a9fb13601b7fc2c126f3e20ee5651da4833caeee8e9"
     },
     "frequency-detail": {
       "scene": "workspace",
@@ -36,7 +36,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "7ed6566728d3e7721495b87c8134cdb1affcb570dd1db80d56386d6f7861d425"
+      "rawSha256": "ba28c2359737907451cb0a1c6c26ec4f6aff20b9aa5bfecff1e2e1640584afab"
     },
     "multichannel": {
       "scene": "workspace",
@@ -44,7 +44,7 @@
       "interfaceSize": "large",
       "width": 1590,
       "height": 795,
-      "rawSha256": "c41556398d9630719cb575e76ce159f10d7f79047c4587e05e0ec30a0cd899e4"
+      "rawSha256": "18d787ce6f4747540cfdffd5c6fd115e7b8b19f84271a68f816be5950b3133c0"
     },
     "rules-editor": {
       "scene": "workspace",
@@ -52,7 +52,7 @@
       "interfaceSize": "small",
       "width": 560,
       "height": 500,
-      "rawSha256": "6943a225ab6965f8ce6c53e34bdfcd501254d5d7bdb20a90d1ac39d0a8a729a0"
+      "rawSha256": "28875a893cee3f6472d43f19a4779d00dfdd2098f2ea05166e8037d08b4048aa"
     }
   }
 }
