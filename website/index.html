@@ -716,13 +716,13 @@
             <div class="hero-actions" id="hero-actions">
               <a
                 class="btn btn-primary hero-primary"
-                href="https://github.com/SounDoer/PLVS/releases"
+                href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
                 >Download for Windows</a
               >
-              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases"
+              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
                 >macOS</a
               >
-              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases"
+              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
                 >Linux</a
               >
             </div>
@@ -1079,6 +1079,7 @@
           </script>
           <footer class="footer">
             <div class="footer-links">
+              <a href="accuracy/">Accuracy</a>
               <a
                 href="https://github.com/SounDoer/PLVS/blob/main/THIRD-PARTY-NOTICES.md"
                 target="_blank"
@@ -1127,10 +1128,10 @@
         const others = platforms.filter((platform) => platform !== current);
         // The visitor's platform gets the full label; the others share the second row.
         document.getElementById("hero-actions").innerHTML = [
-          `<a class="btn btn-primary hero-primary" href="${current.url || RELEASES_URL}">Download for ${current.name}</a>`,
+          `<a class="btn btn-primary hero-primary" href="${current.url || RELEASES_URL}" target="_blank" rel="noopener">Download for ${current.name}</a>`,
           ...others.map(
             (platform) =>
-              `<a class="btn btn-secondary" href="${platform.url || RELEASES_URL}">${platform.name}</a>`
+              `<a class="btn btn-secondary" href="${platform.url || RELEASES_URL}" target="_blank" rel="noopener">${platform.name}</a>`
           ),
         ].join("");
       }
@@ -1154,8 +1155,8 @@
           <span class="platform-os-tag">Windows 10 / 11 · x64</span>
         </div>
         <div class="platform-actions">
-          <a class="btn ${!isMac && !isLinux ? "btn-primary" : "btn-secondary"}" href="${winInstallUrl}">${winInstallLabel}</a>
-          <a class="portable-link" href="${winPortableUrl}">${winPortableLabel}</a>
+          <a class="btn ${!isMac && !isLinux ? "btn-primary" : "btn-secondary"}" href="${winInstallUrl}" target="_blank" rel="noopener">${winInstallLabel}</a>
+          <a class="portable-link" href="${winPortableUrl}" target="_blank" rel="noopener">${winPortableLabel}</a>
         </div>
       </div>`;
 
@@ -1166,7 +1167,7 @@
           <span class="platform-os-tag">macOS 14.2+ · Apple Silicon</span>
         </div>
         <div class="platform-actions">
-          <a class="btn ${isMac ? "btn-primary" : "btn-secondary"}" href="${macUrl}">${macLabel}</a>
+          <a class="btn ${isMac ? "btn-primary" : "btn-secondary"}" href="${macUrl}" target="_blank" rel="noopener">${macLabel}</a>
         </div>
       </div>`;
 
@@ -1177,7 +1178,7 @@
           <span class="platform-os-tag">Ubuntu 24.04 · x86_64</span>
         </div>
         <div class="platform-actions">
-          <a class="btn ${isLinux ? "btn-primary" : "btn-secondary"}" href="${linuxUrl}">${linuxLabel}</a>
+          <a class="btn ${isLinux ? "btn-primary" : "btn-secondary"}" href="${linuxUrl}" target="_blank" rel="noopener">${linuxLabel}</a>
         </div>
       </div>`;
 

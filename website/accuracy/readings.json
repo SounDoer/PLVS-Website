@@ -1,0 +1,2216 @@
+{
+  "credit": "EBU test sequences © EBU",
+  "suites": {
+    "core": {
+      "started": "2026-12-23T17:41:53.210Z",
+      "caseSetVersion": 3,
+      "rows": [
+        {
+          "id": "tone",
+          "checks": [
+            {"metric":"samplePeak","unit":"dBFS","expected":-23,"min":-23.00001,"max":-22.99999,"observed":-23.000000432125564},
+            {"metric":"rmsLeft","unit":"dBFS","expected":-26.010299956639813,"min":-26.010309956639812,"max":-26.010289956639813,"observed":-26.010299933090614},
+            {"metric":"fileIntegrated","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993338394890888},
+            {"metric":"liveIntegrated","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993338394890888}
+          ]
+        },
+        {
+          "id": "mono",
+          "checks": [
+            {"metric":"fileIntegrated","unit":"LUFS","expected":-26.010299956639813,"min":-26.110299956639814,"max":-25.91029995663981,"observed":-26.003638351530697},
+            {"metric":"liveIntegrated","unit":"LUFS","expected":-26.010299956639813,"min":-26.110299956639814,"max":-25.91029995663981,"observed":-26.003638351530697},
+            {"metric":"liveWeightedIntegrated","unit":"LUFS","expected":-26.010299956639813,"min":-26.110299956639814,"max":-25.91029995663981,"observed":-26.003638351530697},
+            {"metric":"sameStereoPeakDelta","unit":"dB","expected":0,"min":0,"max":0,"observed":0},
+            {"metric":"sameStereoTruePeakDelta","unit":"dB","expected":0,"min":0,"max":0,"observed":0}
+          ]
+        },
+        {
+          "id": "mono/summary-layout",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-26.010299956639813,"min":-26.110299956639814,"max":-25.91029995663981,"observed":-26.003638351530697}
+          ]
+        },
+        {
+          "id": "phase",
+          "checks": [
+            {"metric":"inPhase","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"quadrature","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":-1.9902510705814218e-15},
+            {"metric":"opposed","unit":"ratio","expected":-1,"min":-1.000001,"max":-0.999999,"observed":-1}
+          ]
+        }
+      ]
+    },
+    "official": {
+      "started": "2026-12-23T17:41:53.252Z",
+      "caseSetVersion": 2,
+      "decoder": "ffmpeg-sidecar-7.1.5-r2",
+      "rows": [
+        {
+          "id": "3341/1",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.95355485141741},
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.953050855689096},
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.953485029908258}
+          ]
+        },
+        {
+          "id": "3341/2",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.95985890772079},
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.95935034525134},
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.959804553188405}
+          ]
+        },
+        {
+          "id": "3341/3",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-23.014141652725428}
+          ]
+        },
+        {
+          "id": "3341/4",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-23.014141652725463}
+          ]
+        },
+        {
+          "id": "3341/5",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.979029141003206}
+          ]
+        },
+        {
+          "id": "3341/6/5ch",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-23.01494637604599}
+          ]
+        },
+        {
+          "id": "3341/6/6ch",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-23.01494637604599}
+          ]
+        },
+        {
+          "id": "3341/7+3342/5",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986158804852312},
+            {"metric":"lra","unit":"LU","expected":5,"min":4,"max":6,"observed":4.9782169686539035}
+          ]
+        },
+        {
+          "id": "3341/8+3342/6",
+          "checks": [
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.997820241059646},
+            {"metric":"lra","unit":"LU","expected":15,"min":14,"max":16,"observed":15.014595982353342}
+          ]
+        },
+        {
+          "id": "3341/9",
+          "integratedLufs": -22.994741154321172
+        },
+        {
+          "id": "3341/10/1",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329945543113}
+          ]
+        },
+        {
+          "id": "3341/10/2",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99332994419619}
+          ]
+        },
+        {
+          "id": "3341/10/3",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195867}
+          ]
+        },
+        {
+          "id": "3341/10/4",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195928}
+          ]
+        },
+        {
+          "id": "3341/10/5",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195963}
+          ]
+        },
+        {
+          "id": "3341/10/6",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195978}
+          ]
+        },
+        {
+          "id": "3341/10/7",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195946}
+          ]
+        },
+        {
+          "id": "3341/10/8",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195974}
+          ]
+        },
+        {
+          "id": "3341/10/9",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195946}
+          ]
+        },
+        {
+          "id": "3341/10/10",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195974}
+          ]
+        },
+        {
+          "id": "3341/10/11",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195946}
+          ]
+        },
+        {
+          "id": "3341/10/12",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944195974}
+          ]
+        },
+        {
+          "id": "3341/10/13",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196002}
+          ]
+        },
+        {
+          "id": "3341/10/14",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99332994419584}
+          ]
+        },
+        {
+          "id": "3341/10/15",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196013}
+          ]
+        },
+        {
+          "id": "3341/10/16",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99332994419584}
+          ]
+        },
+        {
+          "id": "3341/10/17",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196013}
+          ]
+        },
+        {
+          "id": "3341/10/18",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99332994419584}
+          ]
+        },
+        {
+          "id": "3341/10/19",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196013}
+          ]
+        },
+        {
+          "id": "3341/10/20",
+          "checks": [
+            {"metric":"stMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99332994419584}
+          ]
+        },
+        {
+          "id": "3341/11",
+          "integratedLufs": -24.8213986910766
+        },
+        {
+          "id": "3341/12",
+          "integratedLufs": -22.96044512270905
+        },
+        {
+          "id": "3341/13/1",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532398250455}
+          ]
+        },
+        {
+          "id": "3341/13/2",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.9935323878312}
+          ]
+        },
+        {
+          "id": "3341/13/3",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388137858}
+          ]
+        },
+        {
+          "id": "3341/13/4",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99353238814777}
+          ]
+        },
+        {
+          "id": "3341/13/5",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147816}
+          ]
+        },
+        {
+          "id": "3341/13/6",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.99353238814803}
+          ]
+        },
+        {
+          "id": "3341/13/7",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147987}
+          ]
+        },
+        {
+          "id": "3341/13/8",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147948}
+          ]
+        },
+        {
+          "id": "3341/13/9",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147912}
+          ]
+        },
+        {
+          "id": "3341/13/10",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147877}
+          ]
+        },
+        {
+          "id": "3341/13/11",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388148022}
+          ]
+        },
+        {
+          "id": "3341/13/12",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147983}
+          ]
+        },
+        {
+          "id": "3341/13/13",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147948}
+          ]
+        },
+        {
+          "id": "3341/13/14",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147912}
+          ]
+        },
+        {
+          "id": "3341/13/15",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147877}
+          ]
+        },
+        {
+          "id": "3341/13/16",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388148022}
+          ]
+        },
+        {
+          "id": "3341/13/17",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147983}
+          ]
+        },
+        {
+          "id": "3341/13/18",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147948}
+          ]
+        },
+        {
+          "id": "3341/13/19",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147912}
+          ]
+        },
+        {
+          "id": "3341/13/20",
+          "checks": [
+            {"metric":"mMaxLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388147877}
+          ]
+        },
+        {
+          "id": "3341/14",
+          "integratedLufs": -27.341775611968238
+        },
+        {
+          "id": "3341/15",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":-6,"min":-6.4,"max":-5.8,"observed":-6.000264939117392}
+          ]
+        },
+        {
+          "id": "3341/16",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":-6,"min":-6.4,"max":-5.8,"observed":-6.1686237393426975}
+          ]
+        },
+        {
+          "id": "3341/17",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":-6,"min":-6.4,"max":-5.8,"observed":-6.074788213227897}
+          ]
+        },
+        {
+          "id": "3341/18",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":-6,"min":-6.4,"max":-5.8,"observed":-6.042043100256934}
+          ]
+        },
+        {
+          "id": "3341/19",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":3,"min":2.6,"max":3.2,"observed":2.8413593402999453}
+          ]
+        },
+        {
+          "id": "3341/20",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":0,"min":-0.4,"max":0.2,"observed":-0.13018312868045112}
+          ]
+        },
+        {
+          "id": "3341/21",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":0,"min":-0.4,"max":0.2,"observed":-0.10665560776165403}
+          ]
+        },
+        {
+          "id": "3341/22",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":0,"min":-0.4,"max":0.2,"observed":-0.12379089868289225}
+          ]
+        },
+        {
+          "id": "3341/23",
+          "checks": [
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","expected":0,"min":-0.4,"max":0.2,"observed":-0.1483334588108307}
+          ]
+        },
+        {
+          "id": "3342/1",
+          "checks": [
+            {"metric":"lra","unit":"LU","expected":10,"min":9,"max":11,"observed":10.001105488329749}
+          ]
+        },
+        {
+          "id": "3342/2",
+          "checks": [
+            {"metric":"lra","unit":"LU","expected":5,"min":4,"max":6,"observed":4.99937340515328}
+          ]
+        },
+        {
+          "id": "3342/3",
+          "checks": [
+            {"metric":"lra","unit":"LU","expected":20,"min":19,"max":21,"observed":19.99506406778243}
+          ]
+        },
+        {
+          "id": "3342/4",
+          "checks": [
+            {"metric":"lra","unit":"LU","expected":15,"min":14,"max":16,"observed":14.999273937724332}
+          ]
+        },
+        {
+          "id": "sine/20",
+          "integratedLufs": -19.95382080669688
+        },
+        {
+          "id": "sine/26",
+          "integratedLufs": -25.953822497404797
+        },
+        {
+          "id": "sine/40",
+          "integratedLufs": -39.992658548613065
+        },
+        {
+          "id": "listening/mono",
+          "integratedLufs": -22.966462951446776
+        },
+        {
+          "id": "2217/LFE",
+          "checks": [
+            {"metric":"active","expected":"LFE","observed":"LFE"},
+            {"metric":"integratedLufs","expected":null,"observed":null},
+            {"metric":"truePeakMaxDbtp","unit":"dBTP","finite":true,"observed":-18.15983532053661}
+          ]
+        },
+        {
+          "id": "2217/Ls",
+          "checks": [
+            {"metric":"active","expected":"Ls","observed":"Ls"},
+            {"metric":"integratedLufs","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98545485176598}
+          ]
+        },
+        {
+          "id": "adm/7.1.4",
+          "checks": [
+            {"metric":"channelCount","expected":12,"observed":12},
+            {"metric":"audible","expected":12,"observed":12},
+            {"metric":"loudnessLayout","expected":"unknown","observed":"unknown"},
+            {"metric":"loudnessLayoutKnown","expected":false,"observed":false}
+          ]
+        }
+      ]
+    },
+    "timing": {
+      "started": "2026-12-23T17:42:40.302Z",
+      "caseSetVersion": 1,
+      "decoder": "ffmpeg-sidecar-7.1.5-r2",
+      "rows": [
+        {
+          "id": "3341/9/live",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"S @ 3000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986279529504923},
+            {"metric":"S @ 3100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857781},
+            {"metric":"S @ 3200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 3700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 3800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 5000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 5100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 6000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577815},
+            {"metric":"S @ 6900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 8000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577815},
+            {"metric":"S @ 12900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 14000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 15000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783}
+          ]
+        },
+        {
+          "id": "3341/9/file",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"S @ 3000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986279529504923},
+            {"metric":"S @ 3100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857781},
+            {"metric":"S @ 3200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 3700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 3800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 3900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577832},
+            {"metric":"S @ 4300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 4900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 5000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 5100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 5900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 6000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 6800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577815},
+            {"metric":"S @ 6900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 7900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 8000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 8900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 9700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 9900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783},
+            {"metric":"S @ 10300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 10900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 11400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 11900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 12800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577815},
+            {"metric":"S @ 12900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 13900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.986267768577818},
+            {"metric":"S @ 14000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 14900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857782},
+            {"metric":"S @ 15000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.98626776857783}
+          ]
+        },
+        {
+          "id": "3341/11/live",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"Max S @ 6000 ms","unit":"LUFS","expected":-38,"min":-38.1,"max":-37.9,"observed":-37.99331764429657},
+            {"metric":"Max S @ 12000 ms","unit":"LUFS","expected":-37,"min":-37.1,"max":-36.9,"observed":-36.99331393869769},
+            {"metric":"Max S @ 18000 ms","unit":"LUFS","expected":-36,"min":-36.1,"max":-35.9,"observed":-35.99334048899785},
+            {"metric":"Max S @ 24000 ms","unit":"LUFS","expected":-35,"min":-35.1,"max":-34.9,"observed":-34.99331608232391},
+            {"metric":"Max S @ 30000 ms","unit":"LUFS","expected":-34,"min":-34.1,"max":-33.9,"observed":-33.99332125292366},
+            {"metric":"Max S @ 36000 ms","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.99332971782313},
+            {"metric":"Max S @ 42000 ms","unit":"LUFS","expected":-32,"min":-32.1,"max":-31.9,"observed":-31.99333030645099},
+            {"metric":"Max S @ 48000 ms","unit":"LUFS","expected":-31,"min":-31.1,"max":-30.9,"observed":-30.993337592625792},
+            {"metric":"Max S @ 54000 ms","unit":"LUFS","expected":-30,"min":-30.1,"max":-29.9,"observed":-29.99332241309038},
+            {"metric":"Max S @ 60000 ms","unit":"LUFS","expected":-29,"min":-29.1,"max":-28.9,"observed":-28.993320844663135},
+            {"metric":"Max S @ 66000 ms","unit":"LUFS","expected":-28,"min":-28.1,"max":-27.9,"observed":-27.993326110038414},
+            {"metric":"Max S @ 72000 ms","unit":"LUFS","expected":-27,"min":-27.1,"max":-26.9,"observed":-26.9933217967594},
+            {"metric":"Max S @ 78000 ms","unit":"LUFS","expected":-26,"min":-26.1,"max":-25.9,"observed":-25.99332607316615},
+            {"metric":"Max S @ 84000 ms","unit":"LUFS","expected":-25,"min":-25.1,"max":-24.9,"observed":-24.99332831918202},
+            {"metric":"Max S @ 90000 ms","unit":"LUFS","expected":-24,"min":-24.1,"max":-23.9,"observed":-23.993327710028996},
+            {"metric":"Max S @ 96000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196095},
+            {"metric":"Max S @ 102000 ms","unit":"LUFS","expected":-22,"min":-22.1,"max":-21.9,"observed":-21.993328253546306},
+            {"metric":"Max S @ 108000 ms","unit":"LUFS","expected":-21,"min":-21.1,"max":-20.9,"observed":-20.99332895564847},
+            {"metric":"Max S @ 114000 ms","unit":"LUFS","expected":-20,"min":-20.1,"max":-19.9,"observed":-19.993328542475016},
+            {"metric":"Max S @ 120000 ms","unit":"LUFS","expected":-19,"min":-19.1,"max":-18.9,"observed":-18.993327473143687}
+          ]
+        },
+        {
+          "id": "3341/11/file",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"Max S @ 6000 ms","unit":"LUFS","expected":-38,"min":-38.1,"max":-37.9,"observed":-37.99331764429657},
+            {"metric":"Max S @ 12000 ms","unit":"LUFS","expected":-37,"min":-37.1,"max":-36.9,"observed":-36.99331393869769},
+            {"metric":"Max S @ 18000 ms","unit":"LUFS","expected":-36,"min":-36.1,"max":-35.9,"observed":-35.99334048899785},
+            {"metric":"Max S @ 24000 ms","unit":"LUFS","expected":-35,"min":-35.1,"max":-34.9,"observed":-34.99331608232391},
+            {"metric":"Max S @ 30000 ms","unit":"LUFS","expected":-34,"min":-34.1,"max":-33.9,"observed":-33.99332125292366},
+            {"metric":"Max S @ 36000 ms","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.99332971782313},
+            {"metric":"Max S @ 42000 ms","unit":"LUFS","expected":-32,"min":-32.1,"max":-31.9,"observed":-31.99333030645099},
+            {"metric":"Max S @ 48000 ms","unit":"LUFS","expected":-31,"min":-31.1,"max":-30.9,"observed":-30.993337592625792},
+            {"metric":"Max S @ 54000 ms","unit":"LUFS","expected":-30,"min":-30.1,"max":-29.9,"observed":-29.99332241309038},
+            {"metric":"Max S @ 60000 ms","unit":"LUFS","expected":-29,"min":-29.1,"max":-28.9,"observed":-28.993320844663135},
+            {"metric":"Max S @ 66000 ms","unit":"LUFS","expected":-28,"min":-28.1,"max":-27.9,"observed":-27.993326110038414},
+            {"metric":"Max S @ 72000 ms","unit":"LUFS","expected":-27,"min":-27.1,"max":-26.9,"observed":-26.9933217967594},
+            {"metric":"Max S @ 78000 ms","unit":"LUFS","expected":-26,"min":-26.1,"max":-25.9,"observed":-25.99332607316615},
+            {"metric":"Max S @ 84000 ms","unit":"LUFS","expected":-25,"min":-25.1,"max":-24.9,"observed":-24.99332831918202},
+            {"metric":"Max S @ 90000 ms","unit":"LUFS","expected":-24,"min":-24.1,"max":-23.9,"observed":-23.993327710028996},
+            {"metric":"Max S @ 96000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993329944196095},
+            {"metric":"Max S @ 102000 ms","unit":"LUFS","expected":-22,"min":-22.1,"max":-21.9,"observed":-21.993328253546306},
+            {"metric":"Max S @ 108000 ms","unit":"LUFS","expected":-21,"min":-21.1,"max":-20.9,"observed":-20.99332895564847},
+            {"metric":"Max S @ 114000 ms","unit":"LUFS","expected":-20,"min":-20.1,"max":-19.9,"observed":-19.993328542475016},
+            {"metric":"Max S @ 120000 ms","unit":"LUFS","expected":-19,"min":-19.1,"max":-18.9,"observed":-18.993327473143687}
+          ]
+        },
+        {
+          "id": "3341/12/live",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"M @ 1000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 1400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 1800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 1900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 3000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 3100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 3200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 3300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 3400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 4000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 4100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 4200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 4300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 4400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 4500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 4600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 5800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 5900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 6600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 7000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 7500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 7600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 8300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 8400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 8500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 8600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 9400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 9500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 9600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 9700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 9800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 9900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 10000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174}
+          ]
+        },
+        {
+          "id": "3341/12/file",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"M @ 1000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 1300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 1400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 1700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 1800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 1900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 2600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 2700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 2900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 3000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 3100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 3200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 3300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 3400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 3900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 4000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 4100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 4200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 4300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 4400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 4500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 4600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 4900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 5400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 5700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 5800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 5900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 6500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 6600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 6900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 7000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 7500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 7600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 7800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 7900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 8200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 8300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875117},
+            {"metric":"M @ 8400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 8500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 8600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 8900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9100 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9200 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875118},
+            {"metric":"M @ 9300 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.96044421875119},
+            {"metric":"M @ 9400 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751196},
+            {"metric":"M @ 9500 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 9600 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751192},
+            {"metric":"M @ 9700 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751178},
+            {"metric":"M @ 9800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 9900 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174},
+            {"metric":"M @ 10000 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.960444218751174}
+          ]
+        },
+        {
+          "id": "3341/14/live",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"Max M @ 800 ms","unit":"LUFS","expected":-38,"min":-38.1,"max":-37.9,"observed":-37.993520014164744},
+            {"metric":"Max M @ 1600 ms","unit":"LUFS","expected":-37,"min":-37.1,"max":-36.9,"observed":-36.99351627490006},
+            {"metric":"Max M @ 2400 ms","unit":"LUFS","expected":-36,"min":-36.1,"max":-35.9,"observed":-35.99354284502257},
+            {"metric":"Max M @ 3200 ms","unit":"LUFS","expected":-35,"min":-35.1,"max":-34.9,"observed":-34.9935184480555},
+            {"metric":"Max M @ 4000 ms","unit":"LUFS","expected":-34,"min":-34.1,"max":-33.9,"observed":-33.993523631552684},
+            {"metric":"Max M @ 4800 ms","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.993532105111676},
+            {"metric":"Max M @ 5600 ms","unit":"LUFS","expected":-32,"min":-32.1,"max":-31.9,"observed":-31.99353270107426},
+            {"metric":"Max M @ 6400 ms","unit":"LUFS","expected":-31,"min":-31.1,"max":-30.9,"observed":-30.99353999715414},
+            {"metric":"Max M @ 7200 ms","unit":"LUFS","expected":-30,"min":-30.1,"max":-29.9,"observed":-29.993524825644418},
+            {"metric":"Max M @ 8000 ms","unit":"LUFS","expected":-29,"min":-29.1,"max":-28.9,"observed":-28.99352326473817},
+            {"metric":"Max M @ 8800 ms","unit":"LUFS","expected":-28,"min":-28.1,"max":-27.9,"observed":-27.993528534038138},
+            {"metric":"Max M @ 9600 ms","unit":"LUFS","expected":-27,"min":-27.1,"max":-26.9,"observed":-26.993524226547297},
+            {"metric":"Max M @ 10400 ms","unit":"LUFS","expected":-26,"min":-26.1,"max":-25.9,"observed":-25.99352850670784},
+            {"metric":"Max M @ 11200 ms","unit":"LUFS","expected":-25,"min":-25.1,"max":-24.9,"observed":-24.993530758155817},
+            {"metric":"Max M @ 12000 ms","unit":"LUFS","expected":-24,"min":-24.1,"max":-23.9,"observed":-23.99353015221736},
+            {"metric":"Max M @ 12800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388148015},
+            {"metric":"Max M @ 13600 ms","unit":"LUFS","expected":-22,"min":-22.1,"max":-21.9,"observed":-21.993530701449618},
+            {"metric":"Max M @ 14400 ms","unit":"LUFS","expected":-21,"min":-21.1,"max":-20.9,"observed":-20.993531405810128},
+            {"metric":"Max M @ 15200 ms","unit":"LUFS","expected":-20,"min":-20.1,"max":-19.9,"observed":-19.99353099426848},
+            {"metric":"Max M @ 16000 ms","unit":"LUFS","expected":-19,"min":-19.1,"max":-18.9,"observed":-18.99352992779942}
+          ]
+        },
+        {
+          "id": "3341/14/file",
+          "checks": [
+            {"metric":"timeline","expected":"complete","observed":"complete"},
+            {"metric":"Max M @ 800 ms","unit":"LUFS","expected":-38,"min":-38.1,"max":-37.9,"observed":-37.993520014164744},
+            {"metric":"Max M @ 1600 ms","unit":"LUFS","expected":-37,"min":-37.1,"max":-36.9,"observed":-36.99351627490006},
+            {"metric":"Max M @ 2400 ms","unit":"LUFS","expected":-36,"min":-36.1,"max":-35.9,"observed":-35.99354284502257},
+            {"metric":"Max M @ 3200 ms","unit":"LUFS","expected":-35,"min":-35.1,"max":-34.9,"observed":-34.9935184480555},
+            {"metric":"Max M @ 4000 ms","unit":"LUFS","expected":-34,"min":-34.1,"max":-33.9,"observed":-33.993523631552684},
+            {"metric":"Max M @ 4800 ms","unit":"LUFS","expected":-33,"min":-33.1,"max":-32.9,"observed":-32.993532105111676},
+            {"metric":"Max M @ 5600 ms","unit":"LUFS","expected":-32,"min":-32.1,"max":-31.9,"observed":-31.99353270107426},
+            {"metric":"Max M @ 6400 ms","unit":"LUFS","expected":-31,"min":-31.1,"max":-30.9,"observed":-30.99353999715414},
+            {"metric":"Max M @ 7200 ms","unit":"LUFS","expected":-30,"min":-30.1,"max":-29.9,"observed":-29.993524825644418},
+            {"metric":"Max M @ 8000 ms","unit":"LUFS","expected":-29,"min":-29.1,"max":-28.9,"observed":-28.99352326473817},
+            {"metric":"Max M @ 8800 ms","unit":"LUFS","expected":-28,"min":-28.1,"max":-27.9,"observed":-27.993528534038138},
+            {"metric":"Max M @ 9600 ms","unit":"LUFS","expected":-27,"min":-27.1,"max":-26.9,"observed":-26.993524226547297},
+            {"metric":"Max M @ 10400 ms","unit":"LUFS","expected":-26,"min":-26.1,"max":-25.9,"observed":-25.99352850670784},
+            {"metric":"Max M @ 11200 ms","unit":"LUFS","expected":-25,"min":-25.1,"max":-24.9,"observed":-24.993530758155817},
+            {"metric":"Max M @ 12000 ms","unit":"LUFS","expected":-24,"min":-24.1,"max":-23.9,"observed":-23.99353015221736},
+            {"metric":"Max M @ 12800 ms","unit":"LUFS","expected":-23,"min":-23.1,"max":-22.9,"observed":-22.993532388148015},
+            {"metric":"Max M @ 13600 ms","unit":"LUFS","expected":-22,"min":-22.1,"max":-21.9,"observed":-21.993530701449618},
+            {"metric":"Max M @ 14400 ms","unit":"LUFS","expected":-21,"min":-21.1,"max":-20.9,"observed":-20.993531405810128},
+            {"metric":"Max M @ 15200 ms","unit":"LUFS","expected":-20,"min":-20.1,"max":-19.9,"observed":-19.99353099426848},
+            {"metric":"Max M @ 16000 ms","unit":"LUFS","expected":-19,"min":-19.1,"max":-18.9,"observed":-18.99352992779942}
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "started": "2026-12-23T17:42:32.908Z",
+      "caseSetVersion": 2,
+      "rows": [
+        {
+          "id": "calibration",
+          "checks": [
+            {"metric":"rust","unit":"dB","expected":16.5,"observed":16.5},
+            {"metric":"javascript","unit":"dB","expected":16.5,"observed":16.5}
+          ]
+        },
+        {
+          "id": "spectrum/44100/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-7.802307392673001,"min":-7.8123073926730005,"max":-7.792307392673001,"observed":-7.802308082580566},
+            {"metric":"peak near 1378.125 Hz","unit":"Hz","expected":1378.125,"min":1377.586669921875,"max":1378.663330078125,"observed":1378.1250004265878},
+            {"metric":"bin error @ 1378.125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":3.962139778531868e-8},
+            {"metric":"bandPower","unit":"linear","expected":0.059985351240983295,"min":0.05992536588974231,"max":0.06004533659222428,"observed":0.05998534235960888},
+            {"metric":"windowPower","unit":"linear","expected":0.05998535156250001,"min":0.05998435156250001,"max":0.05998635156250001,"observed":0.05998534235960888}
+          ]
+        },
+        {
+          "id": "spectrum/44100/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-8.596885943239403,"min":-8.606885943239403,"max":-8.586885943239404,"observed":-8.59688663482666},
+            {"metric":"level @ 1388.8916015625 Hz","unit":"dB","expected":-10.047164314625704,"min":-10.057164314625703,"max":-10.037164314625704,"observed":-10.047164916992188},
+            {"metric":"peak near 1382.1624755859375 Hz","unit":"Hz","expected":1382.1624755859375,"min":1381.6241455078125,"max":1382.7008056640625,"observed":1382.3107739034199},
+            {"metric":"bin error @ 1382.1624755859375","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.013773920825574876}
+          ]
+        },
+        {
+          "id": "spectrum/48000/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.170333871750486,"min":-8.180333871750486,"max":-8.160333871750487,"observed":-8.170334815979004},
+            {"metric":"peak near 1500 Hz","unit":"Hz","expected":1500,"min":1499.4140625,"max":1500.5859375,"observed":1500},
+            {"metric":"bin error @ 1500","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0},
+            {"metric":"bandPower","unit":"linear","expected":0.059985351240983295,"min":0.05992536588974231,"max":0.06004533659222428,"observed":0.05998534104334567},
+            {"metric":"windowPower","unit":"linear","expected":0.05998535156250001,"min":0.05998435156250001,"max":0.05998635156250001,"observed":0.05998534104334567}
+          ]
+        },
+        {
+          "id": "spectrum/48000/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.964912422316889,"min":-8.974912422316889,"max":-8.95491242231689,"observed":-8.964912414550781},
+            {"metric":"level @ 1511.71875 Hz","unit":"dB","expected":-10.41519079370319,"min":-10.42519079370319,"max":-10.40519079370319,"observed":-10.415190696716309},
+            {"metric":"peak near 1504.39453125 Hz","unit":"Hz","expected":1504.39453125,"min":1503.80859375,"max":1504.98046875,"observed":1504.5559444800078},
+            {"metric":"bin error @ 1504.39453125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.013773928960668855}
+          ]
+        },
+        {
+          "id": "spectrum/88200/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-7.80124682874591,"min":-7.81124682874591,"max":-7.79124682874591,"observed":-7.8012471199035645},
+            {"metric":"peak near 1378.125 Hz","unit":"Hz","expected":1378.125,"min":1377.586669921875,"max":1378.663330078125,"observed":1378.124999573525},
+            {"metric":"bin error @ 1378.125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":-3.9610923046157474e-8},
+            {"metric":"bandPower","unit":"linear","expected":0.059992676371278864,"min":0.05993268369490758,"max":0.060052669047650144,"observed":0.05999267222494364},
+            {"metric":"windowPower","unit":"linear","expected":0.05999267578125001,"min":0.05999167578125001,"max":0.05999367578125001,"observed":0.05999267222494364}
+          ]
+        },
+        {
+          "id": "spectrum/88200/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-8.59602130349063,"min":-8.60602130349063,"max":-8.58602130349063,"observed":-8.596022605895996},
+            {"metric":"level @ 1388.8916015625 Hz","unit":"dB","expected":-10.046667003783764,"min":-10.056667003783764,"max":-10.036667003783764,"observed":-10.046667098999023},
+            {"metric":"peak near 1382.1624755859375 Hz","unit":"Hz","expected":1382.1624755859375,"min":1381.6241455078125,"max":1382.7008056640625,"observed":1382.3108236008736},
+            {"metric":"bin error @ 1382.1624755859375","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.013778536716062162}
+          ]
+        },
+        {
+          "id": "spectrum/96000/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.1692733078234,"min":-8.179273307823399,"max":-8.1592733078234,"observed":-8.169273376464844},
+            {"metric":"peak near 1500 Hz","unit":"Hz","expected":1500,"min":1499.4140625,"max":1500.5859375,"observed":1500},
+            {"metric":"bin error @ 1500","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0},
+            {"metric":"bandPower","unit":"linear","expected":0.059992676371278864,"min":0.05993268369490758,"max":0.060052669047650144,"observed":0.059992675298743164},
+            {"metric":"windowPower","unit":"linear","expected":0.05999267578125001,"min":0.05999167578125001,"max":0.05999367578125001,"observed":0.059992675298743164}
+          ]
+        },
+        {
+          "id": "spectrum/96000/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.964047782568116,"min":-8.974047782568116,"max":-8.954047782568116,"observed":-8.964049339294434},
+            {"metric":"level @ 1511.71875 Hz","unit":"dB","expected":-10.41469348286125,"min":-10.42469348286125,"max":-10.40469348286125,"observed":-10.414692878723145},
+            {"metric":"peak near 1504.39453125 Hz","unit":"Hz","expected":1504.39453125,"min":1503.80859375,"max":1504.98046875,"observed":1504.5559992386984},
+            {"metric":"bin error @ 1504.39453125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.013778601702263889}
+          ]
+        },
+        {
+          "id": "spectrum/176400/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-7.80071660701298,"min":-7.81071660701298,"max":-7.79071660701298,"observed":-7.800716400146484},
+            {"metric":"peak near 1378.125 Hz","unit":"Hz","expected":1378.125,"min":1377.586669921875,"max":1378.663330078125,"observed":1378.125},
+            {"metric":"bin error @ 1378.125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0},
+            {"metric":"bandPower","unit":"linear","expected":0.059996338768068244,"min":0.059936342429300175,"max":0.06005633510683631,"observed":0.059996340477133085},
+            {"metric":"windowPower","unit":"linear","expected":0.059996337890625015,"min":0.059995337890625014,"max":0.059997337890625016,"observed":0.059996340477133085}
+          ]
+        },
+        {
+          "id": "spectrum/176400/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1378.125 Hz","unit":"dB","expected":-8.59558903996654,"min":-8.60558903996654,"max":-8.58558903996654,"observed":-8.595589637756348},
+            {"metric":"level @ 1388.8916015625 Hz","unit":"dB","expected":-10.046418428068055,"min":-10.056418428068055,"max":-10.036418428068055,"observed":-10.046418190002441},
+            {"metric":"peak near 1382.1624755859375 Hz","unit":"Hz","expected":1382.1624755859375,"min":1381.6241455078125,"max":1382.7008056640625,"observed":1382.3108477390663},
+            {"metric":"bin error @ 1382.1624755859375","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.013780778667017345}
+          ]
+        },
+        {
+          "id": "spectrum/192000/on-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.168743086090469,"min":-8.178743086090469,"max":-8.15874308609047,"observed":-8.168743133544922},
+            {"metric":"peak near 1500 Hz","unit":"Hz","expected":1500,"min":1499.4140625,"max":1500.5859375,"observed":1500},
+            {"metric":"bin error @ 1500","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0},
+            {"metric":"bandPower","unit":"linear","expected":0.05999633876806825,"min":0.05993634242930018,"max":0.06005633510683632,"observed":0.05999633696377366},
+            {"metric":"windowPower","unit":"linear","expected":0.059996337890625015,"min":0.059995337890625014,"max":0.059997337890625016,"observed":0.05999633696377366}
+          ]
+        },
+        {
+          "id": "spectrum/192000/off-bin",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.963615519044026,"min":-8.973615519044026,"max":-8.953615519044027,"observed":-8.963616371154785},
+            {"metric":"level @ 1511.71875 Hz","unit":"dB","expected":-10.41444490714554,"min":-10.42444490714554,"max":-10.40444490714554,"observed":-10.414444923400879},
+            {"metric":"peak near 1504.39453125 Hz","unit":"Hz","expected":1504.39453125,"min":1503.80859375,"max":1504.98046875,"observed":1504.556024750004},
+            {"metric":"bin error @ 1504.39453125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.01378077866701642}
+          ]
+        },
+        {
+          "id": "spectrum/48000/close-pair",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 937.5 Hz","unit":"dB","expected":-8.170273327243521,"min":-8.18027332724352,"max":-8.160273327243521,"observed":-8.17027473449707},
+            {"metric":"level @ 1007.8125 Hz","unit":"dB","expected":-8.170273321400892,"min":-8.180273321400891,"max":-8.160273321400892,"observed":-8.170272827148438},
+            {"metric":"peak near 937.5 Hz","unit":"Hz","expected":937.5,"min":936.9140625,"max":938.0859375,"observed":937.4999568202471},
+            {"metric":"bin error @ 937.5","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":-0.0000036846722456781817},
+            {"metric":"peak near 1007.8125 Hz","unit":"Hz","expected":1007.8125,"min":1007.2265625,"max":1008.3984375,"observed":1007.8125436440409},
+            {"metric":"bin error @ 1007.8125","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0.000003724291493805746}
+          ]
+        },
+        {
+          "id": "spectrum/48000/on-bin-split",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1500 Hz","unit":"dB","expected":-8.170333871750486,"min":-8.180333871750486,"max":-8.160333871750487,"observed":-8.170334815979004},
+            {"metric":"peak near 1500 Hz","unit":"Hz","expected":1500,"min":1499.4140625,"max":1500.5859375,"observed":1500},
+            {"metric":"bin error @ 1500","unit":"bins","expected":0,"min":-0.05,"max":0.05,"observed":0}
+          ]
+        },
+        {
+          "id": "spectrum/48000/edge-20",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 20 Hz","unit":"dB","expected":-2.783258640995527,"min":-2.7932586409955267,"max":-2.773258640995527,"observed":-2.783259153366089}
+          ]
+        },
+        {
+          "id": "spectrum/48000/edge-20000",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 20000 Hz","unit":"dB","expected":-15.377195705487942,"min":-15.387195705487942,"max":-15.367195705487942,"observed":-15.377196311950684}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-199.21875",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-4.102248145277304,"min":-4.112248145277304,"max":-4.0922481452773045,"observed":-4.102248191833496},
+            {"metric":"level @ 202.1484375 Hz","unit":"dB","expected":-8.638280227507572,"min":-8.648280227507572,"max":-8.628280227507572,"observed":-8.638280868530273}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-202.1484375",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-8.335231579120869,"min":-8.345231579120869,"max":-8.325231579120869,"observed":-8.33523178100586},
+            {"metric":"level @ 202.1484375 Hz","unit":"dB","expected":-4.633458530731705,"min":-4.643458530731705,"max":-4.623458530731705,"observed":-4.633458614349365}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-200",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-4.428807659644985,"min":-4.438807659644985,"max":-4.418807659644985,"observed":-4.428807735443115},
+            {"metric":"level @ 202.1484375 Hz","unit":"dB","expected":-6.9218836243538355,"min":-6.931883624353835,"max":-6.911883624353836,"observed":-6.921883583068848}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-1992.1875",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-10.360821709728668,"min":-10.370821709728668,"max":-10.350821709728669,"observed":-10.360822677612305},
+            {"metric":"level @ 2003.90625 Hz","unit":"dB","expected":-14.856290619785185,"min":-14.866290619785184,"max":-14.846290619785185,"observed":-14.856290817260742}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-2003.90625",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-14.879234724075822,"min":-14.889234724075822,"max":-14.869234724075822,"observed":-14.87923526763916},
+            {"metric":"level @ 2003.90625 Hz","unit":"dB","expected":-10.430168970809074,"min":-10.440168970809074,"max":-10.420168970809074,"observed":-10.430170059204102}
+          ]
+        },
+        {
+          "id": "spectrum/48000/cross-2000",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-12.463718378451091,"min":-12.47371837845109,"max":-12.453718378451091,"observed":-12.46371841430664},
+            {"metric":"level @ 2003.90625 Hz","unit":"dB","expected":-10.964333658740337,"min":-10.974333658740337,"max":-10.954333658740337,"observed":-10.964334487915039}
+          ]
+        },
+        {
+          "id": "spectrum/48000/impulse",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 20 Hz","unit":"dB","expected":-115.3862289245138,"min":-115.3962289245138,"max":-115.3762289245138,"observed":-115.38623046875},
+            {"metric":"level @ 93.75 Hz","unit":"dB","expected":-115.3862289245138,"min":-115.3962289245138,"max":-115.3762289245138,"observed":-115.38623046875},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-88.64289014567092,"min":-88.65289014567092,"max":-88.63289014567091,"observed":-88.64289093017578},
+            {"metric":"level @ 750 Hz","unit":"dB","expected":-85.48765846188542,"min":-85.49765846188542,"max":-85.47765846188541,"observed":-85.48765563964844},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-61.99566574582644,"min":-62.00566574582644,"max":-61.985665745826445,"observed":-61.99566650390625},
+            {"metric":"level @ 6000 Hz","unit":"dB","expected":-58.84573768136835,"min":-58.855737681368346,"max":-58.83573768136835,"observed":-58.84573745727539},
+            {"metric":"level @ 20000 Hz","unit":"dB","expected":-58.84573768136835,"min":-58.855737681368346,"max":-58.83573768136835,"observed":-58.84573745727539}
+          ]
+        },
+        {
+          "id": "spectrum/48000/white",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 20 Hz","unit":"dB","expected":-45.129608991135896,"min":-45.139608991135894,"max":-45.1196089911359,"observed":-45.12961196899414},
+            {"metric":"level @ 93.75 Hz","unit":"dB","expected":-49.60326589860327,"min":-49.61326589860327,"max":-49.59326589860327,"observed":-49.603267669677734},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-45.55226844183224,"min":-45.56226844183224,"max":-45.54226844183224,"observed":-45.552268981933594},
+            {"metric":"level @ 750 Hz","unit":"dB","expected":-48.053916072034355,"min":-48.06391607203435,"max":-48.04391607203436,"observed":-48.053916931152344},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-41.81813958426786,"min":-41.82813958426786,"max":-41.80813958426786,"observed":-41.81814193725586},
+            {"metric":"level @ 6000 Hz","unit":"dB","expected":-50.8223538940634,"min":-50.832353894063395,"max":-50.8123538940634,"observed":-50.82235336303711},
+            {"metric":"level @ 20000 Hz","unit":"dB","expected":-47.39887135914908,"min":-47.408871359149074,"max":-47.38887135914908,"observed":-47.39887237548828}
+          ]
+        },
+        {
+          "id": "spectrum/48000/pink",
+          "checks": [
+            {"metric":"lowerHz","expected":20,"observed":20},
+            {"metric":"upperHz","expected":20000,"observed":20000},
+            {"metric":"level @ 20 Hz","unit":"dB","expected":-30.491060892825303,"min":-30.501060892825304,"max":-30.4810608928253,"observed":-30.49106216430664},
+            {"metric":"level @ 93.75 Hz","unit":"dB","expected":-27.909237595773504,"min":-27.919237595773506,"max":-27.899237595773503,"observed":-27.909238815307617},
+            {"metric":"level @ 199.21875 Hz","unit":"dB","expected":-32.35148680254693,"min":-32.36148680254693,"max":-32.34148680254693,"observed":-32.35148620605469},
+            {"metric":"level @ 750 Hz","unit":"dB","expected":-42.45212959528746,"min":-42.46212959528746,"max":-42.44212959528746,"observed":-42.45212936401367},
+            {"metric":"level @ 1992.1875 Hz","unit":"dB","expected":-50.196239066709964,"min":-50.20623906670996,"max":-50.186239066709966,"observed":-50.19623947143555},
+            {"metric":"level @ 6000 Hz","unit":"dB","expected":-47.178051855271164,"min":-47.18805185527116,"max":-47.168051855271166,"observed":-47.17805099487305},
+            {"metric":"level @ 20000 Hz","unit":"dB","expected":-50.619970990448095,"min":-50.62997099044809,"max":-50.6099709904481,"observed":-50.619972229003906}
+          ]
+        },
+        {
+          "id": "stereo/phase-0",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":7.46697910166762,"min":7.464979101667621,"max":7.46897910166762,"observed":7.466978256709197},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"position","unit":"ratio","expected":0,"min":-0.00002,"max":0.00002,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":0,"min":-0.00027,"max":0.00027,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"history/msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"scopeX","unit":"px","expected":130,"min":129.9949,"max":130.0051,"observed":130}
+          ]
+        },
+        {
+          "id": "stereo/phase-45",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":0.7071067811865178,"min":0.7071057811865178,"max":0.7071077811865178,"observed":0.7071067811865176},
+            {"metric":"energyDb","unit":"dB","expected":7.466979114305824,"min":7.464979114305824,"max":7.4689791143058235,"observed":7.466978386202287},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.06246823401031958,"max":0.06247073278967013,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.06246948376357398,"min":0.06246823437389871,"max":0.062470733153249254,"observed":0.0624694749712944},
+            {"metric":"c","unit":"linear","expected":0.044172595265520316,"min":0.04417134587584504,"max":0.04417384465519559,"observed":0.04417258873581886},
+            {"metric":"position","unit":"ratio","expected":-2.9100538718553884e-9,"min":-0.000020002910053871856,"max":0.000019997089946128147,"observed":-2.981688585011137e-8},
+            {"metric":"history/position","unit":"ratio","expected":-2.9100538718553884e-9,"min":-0.00027000291005387187,"max":0.00026999708994612814,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":0.7071067781069456,"min":0.7070867781069455,"max":0.7071267781069456,"observed":0.7071067921285691},
+            {"metric":"history/correlation","unit":"ratio","expected":0.7071067781069456,"min":0.7068367781069456,"max":0.7073767781069455,"observed":0.7068881289692233},
+            {"metric":"monoLossDb","unit":"dB","expected":-0.6876930894157121,"min":-0.6926930894157121,"max":-0.682693089415712,"observed":-0.6876930537441663},
+            {"metric":"history/monoLossDb","unit":"dB","expected":-0.6876930894157121,"min":-0.7166930894157121,"max":-0.658693089415712,"observed":-0.7038123167155561},
+            {"metric":"msRatioDb","unit":"dB","expected":-7.655513653259095,"min":-7.660513653259095,"max":-7.650513653259095,"observed":-7.655513896839642},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-7.655513653259095,"min":-7.684513653259095,"max":-7.626513653259095,"observed":-7.648093841642236},
+            {"metric":"scopeX","unit":"px","expected":130,"min":129.9949,"max":130.0051,"observed":130}
+          ]
+        },
+        {
+          "id": "stereo/phase-90",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":-6.9263116305658855e-15,"min":-0.0000010000000069263116,"max":9.999999930736883e-7,"observed":-6.9263116305658855e-15},
+            {"metric":"energyDb","unit":"dB","expected":7.4669791332202475,"min":7.464979133220248,"max":7.468979133220247,"observed":7.466978256709197},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.0624682340103087,"max":0.06247073278968101,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.06246948430770902,"min":0.062468234918022864,"max":0.06247073369739517,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":-9.02790546561878e-11,"min":-0.0000012494799652088367,"max":0.0000012492994070995242,"observed":0},
+            {"metric":"position","unit":"ratio","expected":-7.265260610317442e-9,"min":-0.000020007265260610318,"max":0.000019992734739389685,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":-7.265260610317442e-9,"min":-0.0002700072652606103,"max":0.0002699927347393897,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":-1.4451704910416208e-9,"min":-0.000020001445170491043,"max":0.00001999855482950896,"observed":0},
+            {"metric":"history/correlation","unit":"ratio","expected":-1.4451704910416208e-9,"min":-0.00027000144517049104,"max":0.00026999855482950897,"observed":0},
+            {"metric":"monoLossDb","unit":"dB","expected":-3.010299962916108,"min":-3.015299962916108,"max":-3.005299962916108,"observed":-3.010299956639812},
+            {"metric":"history/monoLossDb","unit":"dB","expected":-3.010299962916108,"min":-3.039299962916108,"max":-2.981299962916108,"observed":-3.0029325513196454},
+            {"metric":"msRatioDb","unit":"dB","expected":1.2552592754335507e-8,"min":-0.004999987447407246,"max":0.005000012552592754,"observed":0},
+            {"metric":"history/msRatioDb","unit":"dB","expected":1.2552592754335507e-8,"min":-0.028999987447407248,"max":0.029000012552592755,"observed":0},
+            {"metric":"scopeX","unit":"px","expected":106.65631157829606,"min":106.65121157829606,"max":106.66141157829605,"observed":106.66}
+          ]
+        },
+        {
+          "id": "stereo/phase-minus-90",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":-6.759901528876896e-15,"min":-0.0000010000000067599014,"max":9.999999932400985e-7,"observed":-6.7605183194687755e-15},
+            {"metric":"energyDb","unit":"dB","expected":7.4669791332202475,"min":7.464979133220248,"max":7.468979133220247,"observed":7.466978256709197},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.0624682340103087,"max":0.06247073278968101,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.06246948430770902,"min":0.062468234918022864,"max":0.06247073369739517,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":9.027647563654431e-11,"min":-0.0000012492994096785438,"max":0.000001249479962629817,"observed":0},
+            {"metric":"position","unit":"ratio","expected":-7.265260610317442e-9,"min":-0.000020007265260610318,"max":0.000019992734739389685,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":-7.265260610317442e-9,"min":-0.0002700072652606103,"max":0.0002699927347393897,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":1.4451292065698375e-9,"min":-0.00001999855487079343,"max":0.000020001445129206573,"observed":0},
+            {"metric":"history/correlation","unit":"ratio","expected":1.4451292065698375e-9,"min":-0.00026999855487079344,"max":0.00027000144512920657,"observed":0},
+            {"metric":"monoLossDb","unit":"dB","expected":-3.0102999503636947,"min":-3.0152999503636946,"max":-3.005299950363695,"observed":-3.010299956639812},
+            {"metric":"history/monoLossDb","unit":"dB","expected":-3.0102999503636947,"min":-3.0392999503636946,"max":-2.9812999503636948,"observed":-3.0029325513196454},
+            {"metric":"msRatioDb","unit":"dB","expected":-1.2552233578634455e-8,"min":-0.005000012552233579,"max":0.004999987447766421,"observed":0},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-1.2552233578634455e-8,"min":-0.02900001255223358,"max":0.028999987447766423,"observed":0},
+            {"metric":"scopeX","unit":"px","expected":73.64335000624803,"min":73.63825000624803,"max":73.64845000624803,"observed":73.64}
+          ]
+        },
+        {
+          "id": "stereo/phase-180",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":-1,"min":-1.000001,"max":-0.999999,"observed":-1},
+            {"metric":"energyDb","unit":"dB","expected":7.46697910166762,"min":7.464979101667621,"max":7.46897910166762,"observed":7.466978256709197},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":-0.062469483399994856,"min":-0.06247073278966286,"max":-0.062468234010326855,"observed":-0.062469471246004105},
+            {"metric":"position","unit":"ratio","expected":0,"min":-0.00002,"max":0.00002,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":0,"min":-0.00027,"max":0.00027,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":-1,"min":-1.00002,"max":-0.99998,"observed":-1},
+            {"metric":"history/correlation","unit":"ratio","expected":-1,"min":-1.00027,"max":-0.99973,"observed":-1},
+            {"metric":"monoLossDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"history/monoLossDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"msRatioDb","expected":"aboveRange","observed":"aboveRange"},
+            {"metric":"history/msRatioDb","expected":"aboveRange","observed":"aboveRange"},
+            {"metric":"scopeX","unit":"px","expected":50.29966158454408,"min":50.294561584544084,"max":50.30476158454408,"observed":50.3}
+          ]
+        },
+        {
+          "id": "stereo/left",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"energyDb","unit":"dB","expected":4.45667914502781,"min":4.45467914502781,"max":4.458679145027809,"observed":4.456678300069385},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0,"min":-0.0000012493896679998971,"max":0.0000012493896679998971,"observed":0},
+            {"metric":"c","unit":"linear","expected":0,"min":-0.0000012493896679998971,"max":0.0000012493896679998971,"observed":0},
+            {"metric":"position","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/position","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"correlation","expected":null,"observed":null},
+            {"metric":"history/correlation","expected":null,"observed":null},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/msRatioDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"scopeX","unit":"px","expected":90.14983079227204,"min":90.14473079227204,"max":90.15493079227204,"observed":90.15}
+          ]
+        },
+        {
+          "id": "stereo/right",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"energyDb","unit":"dB","expected":4.45667914502781,"min":4.45467914502781,"max":4.458679145027809,"observed":4.456678300069385},
+            {"metric":"pl","unit":"linear","expected":0,"min":-0.0000012493896679998971,"max":0.0000012493896679998971,"observed":0},
+            {"metric":"pr","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":0,"min":-0.0000012493896679998971,"max":0.0000012493896679998971,"observed":0},
+            {"metric":"position","unit":"ratio","expected":-1,"min":-1.00002,"max":-0.99998,"observed":-1},
+            {"metric":"history/position","unit":"ratio","expected":-1,"min":-1.00027,"max":-0.99973,"observed":-1},
+            {"metric":"correlation","expected":null,"observed":null},
+            {"metric":"history/correlation","expected":null,"observed":null},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/msRatioDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"scopeX","unit":"px","expected":169.85016920772796,"min":169.84506920772796,"max":169.85526920772796,"observed":169.85}
+          ]
+        },
+        {
+          "id": "stereo/unequal",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":5.425779275108372,"min":5.423779275108372,"max":5.427779275108372,"observed":5.425778430149949},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.015617370849998714,"min":0.015616121460330715,"max":0.015618620239666713,"observed":0.015617367811501026},
+            {"metric":"c","unit":"linear","expected":0.031234741699997428,"min":0.031233492310329427,"max":0.03123599108966543,"observed":0.031234735623002052},
+            {"metric":"position","unit":"ratio","expected":0.6,"min":0.59998,"max":0.60002,"observed":0.6},
+            {"metric":"history/position","unit":"ratio","expected":0.6,"min":0.59973,"max":0.60027,"observed":0.5999022960429898},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","unit":"dB","expected":-9.54242509439325,"min":-9.547425094393251,"max":-9.53742509439325,"observed":-9.542425094393248},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-9.54242509439325,"min":-9.57142509439325,"max":-9.51342509439325,"observed":-9.524926686217015},
+            {"metric":"scopeX","unit":"px","expected":110.07491539613602,"min":110.06981539613602,"max":110.08001539613602,"observed":110.07}
+          ]
+        },
+        {
+          "id": "stereo/reversed",
+          "checks": [
+            {"metric":"pair","expected":"2,1","observed":"2,1"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":5.425779275108372,"min":5.423779275108372,"max":5.427779275108372,"observed":5.425778430149949},
+            {"metric":"pl","unit":"linear","expected":0.015617370849998714,"min":0.015616121460330715,"max":0.015618620239666713,"observed":0.015617367811501026},
+            {"metric":"pr","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":0.031234741699997428,"min":0.031233492310329427,"max":0.03123599108966543,"observed":0.031234735623002052},
+            {"metric":"position","unit":"ratio","expected":-0.6,"min":-0.60002,"max":-0.59998,"observed":-0.6},
+            {"metric":"history/position","unit":"ratio","expected":-0.6,"min":-0.60027,"max":-0.59973,"observed":-0.5999022960429897},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","unit":"dB","expected":-9.54242509439325,"min":-9.547425094393251,"max":-9.53742509439325,"observed":-9.542425094393248},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-9.54242509439325,"min":-9.57142509439325,"max":-9.51342509439325,"observed":-9.524926686217015},
+            {"metric":"scopeX","unit":"px","expected":149.92508460386398,"min":149.91998460386398,"max":149.93018460386398,"observed":149.93}
+          ]
+        },
+        {
+          "id": "stereo/delay",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":0.8315118881358052,"min":0.8315108881358052,"max":0.8315128881358053,"observed":0.8315118881358052},
+            {"metric":"energyDb","unit":"dB","expected":7.466979114305817,"min":7.464979114305817,"max":7.468979114305816,"observed":7.46697864518846},
+            {"metric":"pl","unit":"linear","expected":0.062469483399994856,"min":0.06246823401031958,"max":0.06247073278967013,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.06246948376357373,"min":0.06246823437389846,"max":0.062470733153249004,"observed":0.062469482421875},
+            {"metric":"c","unit":"linear","expected":0.05194147719348948,"min":0.05194022780381421,"max":0.051942726583164754,"observed":0.05194146931171417},
+            {"metric":"position","unit":"ratio","expected":-2.9100518724777283e-9,"min":-0.00002000291005187248,"max":0.000019997089948127524,"observed":-8.945065222647158e-8},
+            {"metric":"history/position","unit":"ratio","expected":-2.9100518724777283e-9,"min":-0.0002700029100518725,"max":0.0002699970899481275,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":0.8314696106858052,"min":0.8314496106858051,"max":0.8314896106858052,"observed":0.8314695743296937},
+            {"metric":"history/correlation","unit":"ratio","expected":0.8314696106858052,"min":0.8311996106858052,"max":0.8317396106858052,"observed":0.8314606741573034},
+            {"metric":"monoLossDb","unit":"dB","expected":-0.3823027879006706,"min":-0.38730278790067063,"max":-0.3773027879006706,"observed":-0.3823028741115384},
+            {"metric":"history/monoLossDb","unit":"dB","expected":-0.3823027879006706,"min":-0.41130278790067065,"max":-0.3533027879006706,"observed":-0.3753665689149557},
+            {"metric":"msRatioDb","unit":"dB","expected":-10.361214928447657,"min":-10.366214928447658,"max":-10.356214928447656,"observed":-10.361213905357777},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-10.361214928447657,"min":-10.390214928447657,"max":-10.332214928447657,"observed":-10.369501466275665},
+            {"metric":"scopeX","unit":"px","expected":114.11352753073946,"min":114.10842753073946,"max":114.11862753073946,"observed":114.11}
+          ]
+        },
+        {
+          "id": "stereo/noise",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":0.00042180055662884464,"min":0.0004208005566288446,"max":0.00042280055662884466,"observed":0.00042180055662884887},
+            {"metric":"energyDb","unit":"dB","expected":-34.663085246108224,"min":-34.66508524610823,"max":-34.66108524610822,"observed":-34.66308493964248},
+            {"metric":"pl","unit":"linear","expected":0.0000010961945209570572,"min":0.00000109606343426407,"max":0.0000010963256076500444,"observed":0.0000010961947509713355},
+            {"metric":"pr","unit":"linear","expected":0.000006554334649363355,"min":0.000006554203562670368,"max":0.000006554465736056342,"observed":0.000006554334959218977},
+            {"metric":"c","unit":"linear","expected":-0.0000011735691334983148,"min":-0.000001173700220191302,"max":-0.0000011734380468053276,"observed":-0.0000011735686484826147},
+            {"metric":"position","unit":"ratio","expected":-0.7134330197159034,"min":-0.7134530197159035,"max":-0.7134130197159034,"observed":-0.713432979807599},
+            {"metric":"history/position","unit":"ratio","expected":-0.7134330197159034,"min":-0.7137030197159034,"max":-0.7131630197159035,"observed":-0.7132388861748901},
+            {"metric":"correlation","unit":"ratio","expected":-0.4378250027469801,"min":-0.4378450027469801,"max":-0.4378050027469801,"observed":-0.4378247655181208},
+            {"metric":"history/correlation","unit":"ratio","expected":-0.4378250027469801,"min":-0.4380950027469801,"max":-0.4375550027469801,"observed":-0.43771372740595993},
+            {"metric":"monoLossDb","unit":"dB","expected":-3.897715310252465,"min":-3.9027153102524648,"max":-3.892715310252465,"observed":-3.897714484018498},
+            {"metric":"history/monoLossDb","unit":"dB","expected":-3.897715310252465,"min":-3.926715310252465,"max":-3.868715310252465,"observed":-3.8944281524926794},
+            {"metric":"msRatioDb","unit":"dB","expected":2.7534504691645605,"min":2.7484504691645606,"max":2.7584504691645604,"observed":2.7534490458467737},
+            {"metric":"history/msRatioDb","unit":"dB","expected":2.7534504691645605,"min":2.7244504691645606,"max":2.7824504691645604,"observed":2.768328445747784}
+          ]
+        },
+        {
+          "id": "stereo/quiet",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":-106.51242069353225,"min":-106.51442069353224,"max":-106.51042069353225,"observed":-106.51242031684146},
+            {"metric":"pl","unit":"linear","expected":2.498779503730549e-13,"min":2.4987295281404745e-13,"max":2.4988294793206233e-13,"observed":2.4987797204653606e-13},
+            {"metric":"pr","unit":"linear","expected":2.498779503730549e-13,"min":2.4987295281404745e-13,"max":2.4988294793206233e-13,"observed":2.4987797204653606e-13},
+            {"metric":"c","unit":"linear","expected":2.498779503730549e-13,"min":2.4987295281404745e-13,"max":2.4988294793206233e-13,"observed":2.4987797204653606e-13},
+            {"metric":"position","expected":null,"observed":null},
+            {"metric":"history/position","expected":null,"observed":null},
+            {"metric":"correlation","expected":null,"observed":null},
+            {"metric":"history/correlation","expected":null,"observed":null},
+            {"metric":"monoLossDb","expected":null,"observed":null},
+            {"metric":"history/monoLossDb","expected":null,"observed":null},
+            {"metric":"msRatioDb","expected":null,"observed":null},
+            {"metric":"history/msRatioDb","expected":null,"observed":null}
+          ]
+        },
+        {
+          "id": "stereo/fade-61",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":7.466979287925287,"min":7.464979287925288,"max":7.468979287925287,"observed":7.466978256709197},
+            {"metric":"pl","unit":"linear","expected":0.06246948607914944,"min":0.06246823668942786,"max":0.062470735468871025,"observed":0.062469471246004105},
+            {"metric":"pr","unit":"linear","expected":0.06246948607914944,"min":0.06246823668942786,"max":0.062470735468871025,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":0.06246948607914944,"min":0.06246823668942786,"max":0.062470735468871025,"observed":0.062469471246004105},
+            {"metric":"position","unit":"ratio","expected":0,"min":-0.00002,"max":0.00002,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":0,"min":-0.00027,"max":0.00027,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"history/msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"fadeOpacity","expected":"hidden","observed":"hidden"},
+            {"metric":"historyOpacity","expected":"hidden","observed":"hidden"},
+            {"metric":"scopeX","unit":"px","expected":130,"min":129.9949,"max":130.0051,"observed":130}
+          ]
+        },
+        {
+          "id": "stereo/fade-53",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":7.4669792977836895,"min":7.46497929778369,"max":7.468979297783689,"observed":7.466979292653825},
+            {"metric":"pl","unit":"linear","expected":0.06246948622095396,"min":0.06246823683122954,"max":0.06247073561067838,"observed":0.0624694861471653},
+            {"metric":"pr","unit":"linear","expected":0.06246948622095396,"min":0.06246823683122954,"max":0.06247073561067838,"observed":0.0624694861471653},
+            {"metric":"c","unit":"linear","expected":0.06246948622095396,"min":0.06246823683122954,"max":0.06247073561067838,"observed":0.0624694861471653},
+            {"metric":"position","unit":"ratio","expected":0,"min":-0.00002,"max":0.00002,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":0,"min":-0.00027,"max":0.00027,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"history/msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"fadeOpacity","unit":"ratio","expected":0.5833333333333334,"min":0.5783333333333334,"max":0.5883333333333334,"observed":0.5833485764660397},
+            {"metric":"historyOpacity","unit":"ratio","expected":0.5833333333333334,"min":0.5443333333333333,"max":0.6223333333333334,"observed":0.5769230769230769},
+            {"metric":"scopeX","unit":"px","expected":130,"min":129.9949,"max":130.0051,"observed":130}
+          ]
+        },
+        {
+          "id": "stereo/fade-47",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":7.466979288414482,"min":7.464979288414482,"max":7.468979288414482,"observed":7.466978774681541},
+            {"metric":"pl","unit":"linear","expected":0.06246948608618608,"min":0.062468236696464355,"max":0.0624707354759078,"observed":0.0624694786965847},
+            {"metric":"pr","unit":"linear","expected":0.06246948608618608,"min":0.062468236696464355,"max":0.0624707354759078,"observed":0.0624694786965847},
+            {"metric":"c","unit":"linear","expected":0.06246948608618608,"min":0.062468236696464355,"max":0.0624707354759078,"observed":0.0624694786965847},
+            {"metric":"position","unit":"ratio","expected":0,"min":-0.00002,"max":0.00002,"observed":0},
+            {"metric":"history/position","unit":"ratio","expected":0,"min":-0.00027,"max":0.00027,"observed":0},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"history/msRatioDb","expected":"belowRange","observed":"belowRange"},
+            {"metric":"fadeOpacity","expected":1,"observed":1},
+            {"metric":"historyOpacity","expected":1,"observed":1},
+            {"metric":"scopeX","unit":"px","expected":130,"min":129.9949,"max":130.0051,"observed":130}
+          ]
+        },
+        {
+          "id": "stereo/pan",
+          "checks": [
+            {"metric":"pair","expected":"1,2","observed":"1,2"},
+            {"metric":"scopeCorrelation","unit":"ratio","expected":1,"min":0.999999,"max":1.000001,"observed":1},
+            {"metric":"energyDb","unit":"dB","expected":4.7199685322513005,"min":4.717968532251301,"max":4.7219685322513,"observed":4.7199676872928755},
+            {"metric":"pl","unit":"linear","expected":0.0039043427124996785,"min":0.0039030933228316788,"max":0.0039055921021676782,"observed":0.0039043419528752565},
+            {"metric":"pr","unit":"linear","expected":0.062469483399994856,"min":0.062468234010326855,"max":0.06247073278966286,"observed":0.062469471246004105},
+            {"metric":"c","unit":"linear","expected":0.015617370849998714,"min":0.015616121460330715,"max":0.015618620239666713,"observed":0.015617367811501026},
+            {"metric":"position","unit":"ratio","expected":-0.8823529411764706,"min":-0.8823729411764706,"max":-0.8823329411764705,"observed":-0.8823529411764706},
+            {"metric":"history/position","unit":"ratio","expected":-0.8823529411764706,"min":-0.8826229411764706,"max":-0.8820829411764706,"observed":-0.882266731802638},
+            {"metric":"correlation","unit":"ratio","expected":1,"min":0.99998,"max":1.00002,"observed":1},
+            {"metric":"history/correlation","unit":"ratio","expected":1,"min":0.99973,"max":1.00027,"observed":1},
+            {"metric":"monoLossDb","unit":"dB","expected":0,"min":-0.005,"max":0.005,"observed":0},
+            {"metric":"history/monoLossDb","unit":"dB","expected":0,"min":-0.029,"max":0.029,"observed":0},
+            {"metric":"msRatioDb","unit":"dB","expected":-4.436974992327126,"min":-4.441974992327126,"max":-4.4319749923271266,"observed":-4.436974992327127},
+            {"metric":"history/msRatioDb","unit":"dB","expected":-4.436974992327126,"min":-4.465974992327126,"max":-4.4079749923271265,"observed":-4.457478005865113},
+            {"metric":"holdMin","unit":"ratio","expected":-0.8823529411764706,"min":-0.8823629411764705,"max":-0.8823429411764706,"observed":-0.8823529411764706},
+            {"metric":"holdMax","unit":"ratio","expected":0.8823529411764706,"min":0.8823429411764706,"max":0.8823629411764705,"observed":0.8823529411764706},
+            {"metric":"staleHoldRejected","expected":true,"observed":true},
+            {"metric":"afterClear","unit":"ratio","expected":-0.8823529411764706,"min":-0.8823629411764705,"max":-0.8823429411764706,"observed":-0.8823529411764706},
+            {"metric":"scopeX","unit":"px","expected":159.88762690579597,"min":159.88252690579597,"max":159.89272690579597,"observed":159.89}
+          ]
+        },
+        {
+          "id": "spatial/role-bursts",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","unit":"dBFS","expected":-38.342086975841305,"min":-38.34209697584131,"max":-38.3420769758413,"observed":-38.34208705851839},
+            {"metric":"radius/L","unit":"ratio","expected":0.5435465836209368,"min":0.5435455836209367,"max":0.5435475836209368,"observed":0.5435465826366859},
+            {"metric":"R","unit":"dBFS","expected":-32.32148706256168,"min":-32.32149706256168,"max":-32.32147706256168,"observed":-32.32148714523876},
+            {"metric":"radius/R","unit":"ratio","expected":0.6152203921123609,"min":0.6152193921123609,"max":0.6152213921123609,"observed":0.61522039112811},
+            {"metric":"C","unit":"dBFS","expected":-28.79966188144806,"min":-28.79967188144806,"max":-28.79965188144806,"observed":-28.799661978829818},
+            {"metric":"radius/C","unit":"ratio","expected":0.6571468823637135,"min":0.6571458823637135,"max":0.6571478823637136,"observed":0.6571468812044069},
+            {"metric":"LFE","unit":"dBFS","expected":-26.300887149282058,"min":-26.300897149282058,"max":-26.30087714928206,"observed":-26.30088723195914},
+            {"metric":"Lb","unit":"dBFS","expected":-24.362686889120933,"min":-24.362696889120933,"max":-24.362676889120934,"observed":-24.36268690781575},
+            {"metric":"radius/Lb","unit":"ratio","expected":0.7099680132247508,"min":0.7099670132247508,"max":0.7099690132247508,"observed":0.7099680130021935},
+            {"metric":"Rb","unit":"dBFS","expected":-22.779061968168435,"min":-22.779071968168434,"max":-22.779051968168435,"observed":-22.779062065550196},
+            {"metric":"radius/Rb","unit":"ratio","expected":0.7288206908551377,"min":0.7288196908551376,"max":0.7288216908551377,"observed":0.728820689695831},
+            {"metric":"Ls","unit":"dBFS","expected":-21.44012617555617,"min":-21.44013617555617,"max":-21.44011617555617,"observed":-21.44012611656203},
+            {"metric":"radius/Ls","unit":"ratio","expected":0.7447604026719503,"min":0.7447594026719503,"max":0.7447614026719503,"observed":0.7447604033742616},
+            {"metric":"Rs","unit":"dBFS","expected":-20.280287236002437,"min":-20.280297236002436,"max":-20.280277236002437,"observed":-20.280287318679516},
+            {"metric":"radius/Rs","unit":"ratio","expected":0.758568009095209,"min":0.758567009095209,"max":0.7585690090952091,"observed":0.7585680081109581},
+            {"metric":"Ltf","unit":"dBFS","expected":-19.25723678705481,"min":-19.25724678705481,"max":-19.25722678705481,"observed":-19.25723669649728},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0.7707471811064903,"min":0.7707461811064903,"max":0.7707481811064903,"observed":0.7707471821845563},
+            {"metric":"Rtf","unit":"dBFS","expected":-18.34208697584131,"min":-18.342096975841308,"max":-18.34207697584131,"observed":-18.34208699453613},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0.7816418217161749,"min":0.7816408217161749,"max":0.7816428217161749,"observed":0.7816418214936175},
+            {"metric":"Ltr","unit":"dBFS","expected":-17.514233272676808,"min":-17.514243272676808,"max":-17.51422327267681,"observed":-17.5142332883545},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0.7914972229443237,"min":0.7914962229443236,"max":0.7914982229443237,"observed":0.7914972227576845},
+            {"metric":"Rtr","unit":"dBFS","expected":-16.75846205488881,"min":-16.75847205488881,"max":-16.75845205488881,"observed":-16.75846215227057},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0.8004944993465618,"min":0.8004934993465618,"max":0.8004954993465618,"observed":0.8004944981872552},
+            {"metric":"visible/0","expected":true,"observed":true},
+            {"metric":"centre/0/0","unit":"ratio","expected":0.1201141334842799,"min":0.1201131334842799,"max":0.1201151334842799,"observed":0.12011412245637233},
+            {"metric":"centre/0/1","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"centre/0/2","unit":"ratio","expected":-0.29925740297377346,"min":-0.29925840297377343,"max":-0.2992564029737735,"observed":-0.29925740279785357},
+            {"metric":"visible/1","expected":true,"observed":true},
+            {"metric":"centre/1/0","unit":"ratio","expected":0.047085201793721956,"min":0.047084201793721955,"max":0.04708620179372196,"observed":0.047085196541626226},
+            {"metric":"centre/1/1","unit":"ratio","expected":0.7071067811865476,"min":0.7071057811865475,"max":0.7071077811865476,"observed":0.7071067811865475},
+            {"metric":"centre/1/2","unit":"ratio","expected":-0.09417040358744388,"min":-0.09417140358744389,"max":-0.09416940358744388,"observed":-0.09417039857527337},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "spatial/lfe-only",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","expected":null,"observed":null},
+            {"metric":"radius/L","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"R","expected":null,"observed":null},
+            {"metric":"radius/R","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"C","expected":null,"observed":null},
+            {"metric":"radius/C","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"LFE","unit":"dBFS","expected":-9.030899869919436,"min":-9.030909869919435,"max":-9.030889869919436,"observed":-9.03089995259646},
+            {"metric":"Lb","expected":null,"observed":null},
+            {"metric":"radius/Lb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rb","expected":null,"observed":null},
+            {"metric":"radius/Rb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ls","expected":null,"observed":null},
+            {"metric":"radius/Ls","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rs","expected":null,"observed":null},
+            {"metric":"radius/Rs","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltf","expected":null,"observed":null},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtf","expected":null,"observed":null},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltr","expected":null,"observed":null},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtr","expected":null,"observed":null},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"visible/0","expected":false,"observed":false},
+            {"metric":"visible/1","expected":false,"observed":false},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "spatial/height-only",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","expected":null,"observed":null},
+            {"metric":"radius/L","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"R","expected":null,"observed":null},
+            {"metric":"radius/R","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"C","expected":null,"observed":null},
+            {"metric":"radius/C","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"LFE","expected":null,"observed":null},
+            {"metric":"Lb","expected":null,"observed":null},
+            {"metric":"radius/Lb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rb","expected":null,"observed":null},
+            {"metric":"radius/Rb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ls","expected":null,"observed":null},
+            {"metric":"radius/Ls","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rs","expected":null,"observed":null},
+            {"metric":"radius/Rs","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltf","unit":"dBFS","expected":-9.030899869919436,"min":-9.030909869919435,"max":-9.030889869919436,"observed":-9.03089995259646},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0.8924892872628638,"min":0.8924882872628638,"max":0.8924902872628638,"observed":0.8924892862786136},
+            {"metric":"overlay/8","expected":16,"observed":16},
+            {"metric":"Rtf","expected":null,"observed":null},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltr","expected":null,"observed":null},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtr","unit":"dBFS","expected":-15.051499783199061,"min":-15.05150978319906,"max":-15.051489783199061,"observed":-15.051499865876083},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0.8208154787714398,"min":0.8208144787714398,"max":0.8208164787714398,"observed":0.8208154777871896},
+            {"metric":"overlay/11","expected":16,"observed":16},
+            {"metric":"visible/0","expected":false,"observed":false},
+            {"metric":"visible/1","expected":true,"observed":true},
+            {"metric":"centre/1/0","unit":"ratio","expected":-0.3,"min":-0.30000099999999996,"max":-0.299999,"observed":-0.29999999999999993},
+            {"metric":"centre/1/1","unit":"ratio","expected":0.7071067811865475,"min":0.7071057811865474,"max":0.7071077811865475,"observed":0.7071067811865475},
+            {"metric":"centre/1/2","unit":"ratio","expected":0.3000000000000001,"min":0.2999990000000001,"max":0.3000010000000001,"observed":0.30000000000000004},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "spatial/mirror",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","unit":"dBFS","expected":-15.051499783199061,"min":-15.05150978319906,"max":-15.051489783199061,"observed":-15.051499865876083},
+            {"metric":"radius/L","unit":"ratio","expected":0.8208154787714398,"min":0.8208144787714398,"max":0.8208164787714398,"observed":0.8208154777871896},
+            {"metric":"overlay/0","expected":16,"observed":16},
+            {"metric":"R","unit":"dBFS","expected":-15.051499783199061,"min":-15.05150978319906,"max":-15.051489783199061,"observed":-15.051499865876083},
+            {"metric":"radius/R","unit":"ratio","expected":0.8208154787714398,"min":0.8208144787714398,"max":0.8208164787714398,"observed":0.8208154777871896},
+            {"metric":"overlay/1","expected":16,"observed":16},
+            {"metric":"C","expected":null,"observed":null},
+            {"metric":"radius/C","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"LFE","unit":"dBFS","expected":-5.509074688805811,"min":-5.50908468880581,"max":-5.509064688805811,"observed":-5.509074786187807},
+            {"metric":"Lb","expected":null,"observed":null},
+            {"metric":"radius/Lb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rb","expected":null,"observed":null},
+            {"metric":"radius/Rb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ls","expected":null,"observed":null},
+            {"metric":"radius/Ls","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rs","expected":null,"observed":null},
+            {"metric":"radius/Rs","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltf","expected":null,"observed":null},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtf","expected":null,"observed":null},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltr","expected":null,"observed":null},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtr","expected":null,"observed":null},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"visible/0","expected":true,"observed":true},
+            {"metric":"centre/0/0","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"centre/0/1","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"centre/0/2","unit":"ratio","expected":0.8660254037844387,"min":0.8660244037844387,"max":0.8660264037844387,"observed":0.8660254037844387},
+            {"metric":"visible/1","expected":false,"observed":false},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "spatial/left",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","unit":"dBFS","expected":-9.030899869919436,"min":-9.030909869919435,"max":-9.030889869919436,"observed":-9.03089995259646},
+            {"metric":"radius/L","unit":"ratio","expected":0.8924892872628638,"min":0.8924882872628638,"max":0.8924902872628638,"observed":0.8924892862786136},
+            {"metric":"overlay/0","expected":16,"observed":16},
+            {"metric":"R","unit":"dBFS","expected":-15.051499783199061,"min":-15.05150978319906,"max":-15.051489783199061,"observed":-15.051499865876083},
+            {"metric":"radius/R","unit":"ratio","expected":0.8208154787714398,"min":0.8208144787714398,"max":0.8208164787714398,"observed":0.8208154777871896},
+            {"metric":"overlay/1","expected":16,"observed":16},
+            {"metric":"C","expected":null,"observed":null},
+            {"metric":"radius/C","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"LFE","expected":null,"observed":null},
+            {"metric":"Lb","expected":null,"observed":null},
+            {"metric":"radius/Lb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rb","expected":null,"observed":null},
+            {"metric":"radius/Rb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ls","expected":null,"observed":null},
+            {"metric":"radius/Ls","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rs","expected":null,"observed":null},
+            {"metric":"radius/Rs","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltf","expected":null,"observed":null},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtf","expected":null,"observed":null},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltr","expected":null,"observed":null},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtr","expected":null,"observed":null},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"visible/0","expected":true,"observed":true},
+            {"metric":"centre/0/0","unit":"ratio","expected":-0.29999999999999993,"min":-0.3000009999999999,"max":-0.29999899999999996,"observed":-0.29999999999999993},
+            {"metric":"centre/0/1","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"centre/0/2","unit":"ratio","expected":0.8660254037844387,"min":0.8660244037844387,"max":0.8660264037844387,"observed":0.8660254037844386},
+            {"metric":"visible/1","expected":false,"observed":false},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "spatial/right",
+          "checks": [
+            {"metric":"layout","expected":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr","observed":"L,R,C,LFE,Lb,Rb,Ls,Rs,Ltf,Rtf,Ltr,Rtr"},
+            {"metric":"L","unit":"dBFS","expected":-15.051499783199061,"min":-15.05150978319906,"max":-15.051489783199061,"observed":-15.051499865876083},
+            {"metric":"radius/L","unit":"ratio","expected":0.8208154787714398,"min":0.8208144787714398,"max":0.8208164787714398,"observed":0.8208154777871896},
+            {"metric":"overlay/0","expected":16,"observed":16},
+            {"metric":"R","unit":"dBFS","expected":-9.030899869919436,"min":-9.030909869919435,"max":-9.030889869919436,"observed":-9.03089995259646},
+            {"metric":"radius/R","unit":"ratio","expected":0.8924892872628638,"min":0.8924882872628638,"max":0.8924902872628638,"observed":0.8924892862786136},
+            {"metric":"overlay/1","expected":16,"observed":16},
+            {"metric":"C","expected":null,"observed":null},
+            {"metric":"radius/C","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"LFE","expected":null,"observed":null},
+            {"metric":"Lb","expected":null,"observed":null},
+            {"metric":"radius/Lb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rb","expected":null,"observed":null},
+            {"metric":"radius/Rb","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ls","expected":null,"observed":null},
+            {"metric":"radius/Ls","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rs","expected":null,"observed":null},
+            {"metric":"radius/Rs","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltf","expected":null,"observed":null},
+            {"metric":"radius/Ltf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtf","expected":null,"observed":null},
+            {"metric":"radius/Rtf","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Ltr","expected":null,"observed":null},
+            {"metric":"radius/Ltr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"Rtr","expected":null,"observed":null},
+            {"metric":"radius/Rtr","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"visible/0","expected":true,"observed":true},
+            {"metric":"centre/0/0","unit":"ratio","expected":0.29999999999999993,"min":0.29999899999999996,"max":0.3000009999999999,"observed":0.29999999999999993},
+            {"metric":"centre/0/1","unit":"ratio","expected":0,"min":-0.000001,"max":0.000001,"observed":0},
+            {"metric":"centre/0/2","unit":"ratio","expected":0.8660254037844387,"min":0.8660244037844387,"max":0.8660264037844387,"observed":0.8660254037844386},
+            {"metric":"visible/1","expected":false,"observed":false},
+            {"metric":"spokeCount","expected":11,"observed":11},
+            {"metric":"overlayAtLimit","expected":true,"observed":true},
+            {"metric":"overlayExpired","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "dialogue/live",
+          "checks": [
+            {"metric":"dialogueLoudnessLufs","unit":"LUFS","expected":-20.596373105057562,"min":-20.606373105057564,"max":-20.58637310505756,"observed":-20.596373105057562},
+            {"metric":"loudnessToDialogueRatioLu","unit":"LU","expected":-0.6882988823822664,"min":-0.6982988823822665,"max":-0.6782988823822664,"observed":-0.6882988823822629},
+            {"metric":"dialogueCoveragePercent","unit":"pp","expected":66.66666666666667,"min":66.65666666666667,"max":66.67666666666668,"observed":66.66666666666667},
+            {"metric":"dialogueRangeLu","unit":"LU","expected":10,"min":9.99,"max":10.01,"observed":10}
+          ]
+        },
+        {
+          "id": "dialogue/file",
+          "checks": [
+            {"metric":"dialogueLoudnessLufs","unit":"LUFS","expected":-20.596373105057562,"min":-20.606373105057564,"max":-20.58637310505756,"observed":-20.596373105057562},
+            {"metric":"loudnessToDialogueRatioLu","unit":"LU","expected":-0.6882988823822664,"min":-0.6982988823822665,"max":-0.6782988823822664,"observed":-0.6882988823822629},
+            {"metric":"dialogueCoveragePercent","unit":"pp","expected":66.66666666666667,"min":66.65666666666667,"max":66.67666666666668,"observed":66.66666666666667},
+            {"metric":"dialogueRangeLu","unit":"LU","expected":10,"min":9.99,"max":10.01,"observed":10.000000000000004}
+          ]
+        }
+      ]
+    },
+    "display": {
+      "started": "2026-12-23T17:42:23.711Z",
+      "caseSetVersion": 1,
+      "decoder": "ffmpeg-sidecar-7.1.5-r2",
+      "rows": [
+        {
+          "id": "waveform/frozen",
+          "checks": [
+            {"metric":"frames 768..1535","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 0","unit":"samples","expected":1536,"observed":1536},
+            {"metric":"frames 1536..2303","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 1","unit":"samples","expected":2304,"observed":2304},
+            {"metric":"frames 2304..3071","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 2","unit":"samples","expected":3072,"observed":3072},
+            {"metric":"frames 3072..3839","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 3","unit":"samples","expected":3840,"observed":3840},
+            {"metric":"frames 3840..4607","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 4","unit":"samples","expected":4608,"observed":4608},
+            {"metric":"frames 4608..5375","expected":"-0.625,0,0,0.5","observed":"-0.625,0,0,0.5"},
+            {"metric":"end sample 5","unit":"samples","expected":5376,"observed":5376},
+            {"metric":"frames 5376..6143","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 6","unit":"samples","expected":6144,"observed":6144},
+            {"metric":"frames 6144..6911","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 7","unit":"samples","expected":6912,"observed":6912},
+            {"metric":"frames 6912..7679","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 8","unit":"samples","expected":7680,"observed":7680},
+            {"metric":"frames 7680..8447","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 9","unit":"samples","expected":8448,"observed":8448},
+            {"metric":"frames 8448..9215","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 10","unit":"samples","expected":9216,"observed":9216},
+            {"metric":"last complete sample count","expected":9472,"observed":9472},
+            {"metric":"old block expired","expected":true,"observed":true},
+            {"metric":"packet alignment","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "waveform/rollover",
+          "checks": [
+            {"metric":"frames 12288..13055","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 0","unit":"samples","expected":13056,"observed":13056},
+            {"metric":"frames 13056..13823","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 1","unit":"samples","expected":13824,"observed":13824},
+            {"metric":"frames 13824..14591","expected":"0,0.375,0,0.25","observed":"0,0.375,0,0.25"},
+            {"metric":"end sample 2","unit":"samples","expected":14592,"observed":14592},
+            {"metric":"frames 14592..15359","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 3","unit":"samples","expected":15360,"observed":15360},
+            {"metric":"frames 15360..16127","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 4","unit":"samples","expected":16128,"observed":16128},
+            {"metric":"frames 16128..16895","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 5","unit":"samples","expected":16896,"observed":16896},
+            {"metric":"frames 16896..17663","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 6","unit":"samples","expected":17664,"observed":17664},
+            {"metric":"frames 17664..18431","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 7","unit":"samples","expected":18432,"observed":18432},
+            {"metric":"frames 18432..19199","expected":"-0.25,0,0,0","observed":"-0.25,0,0,0"},
+            {"metric":"end sample 8","unit":"samples","expected":19200,"observed":19200},
+            {"metric":"frames 19200..19967","expected":"0,0,0,0.625","observed":"0,0,0,0.625"},
+            {"metric":"end sample 9","unit":"samples","expected":19968,"observed":19968},
+            {"metric":"frames 19968..20735","expected":"0,0,0,0","observed":"0,0,0,0"},
+            {"metric":"end sample 10","unit":"samples","expected":20736,"observed":20736},
+            {"metric":"frames 20736..21503","expected":"-0.9375,0,0,0","observed":"-0.9375,0,0,0"},
+            {"metric":"end sample 11","unit":"samples","expected":21504,"observed":21504},
+            {"metric":"last complete sample count","expected":21504,"observed":21504},
+            {"metric":"old block expired","expected":true,"observed":true},
+            {"metric":"packet alignment","expected":true,"observed":true}
+          ]
+        },
+        {
+          "id": "waveform/file-before-tail",
+          "checks": [
+            {"metric":"frames 0..4799","expected":"-0.5,0.75,-0.375,0.5","observed":"-0.5,0.75,-0.375,0.5"},
+            {"metric":"end sample 0","unit":"samples","expected":4800,"observed":4800},
+            {"metric":"frames 4800..9599","expected":"-0.625,0.875,0,0","observed":"-0.625,0.875,0,0"},
+            {"metric":"end sample 1","unit":"samples","expected":9600,"observed":9600},
+            {"metric":"frames 9600..14399","expected":"0,0,-0.75,0.25","observed":"0,0,-0.75,0.25"},
+            {"metric":"end sample 2","unit":"samples","expected":14400,"observed":14400},
+            {"metric":"frames 14400..19199","expected":"-0.25,0.375,0,0","observed":"-0.25,0.375,0,0"},
+            {"metric":"end sample 3","unit":"samples","expected":19200,"observed":19200},
+            {"metric":"selected checkpoint","unit":"ms","expected":400,"observed":400},
+            {"metric":"checkpoints","expected":"100,200,300,400,450","observed":"100,200,300,400,450"},
+            {"metric":"sub-blocks","expected":"19,19,19,19,10","observed":"19,19,19,19,10"},
+            {"metric":"peak sample","expected":21503,"observed":21503},
+            {"metric":"peak channel","expected":0,"observed":0}
+          ]
+        },
+        {
+          "id": "waveform/file-seek",
+          "checks": [
+            {"metric":"frames 4800..9599","expected":"-0.625,0.875,0,0","observed":"-0.625,0.875,0,0"},
+            {"metric":"end sample 0","unit":"samples","expected":9600,"observed":9600},
+            {"metric":"frames 9600..14399","expected":"0,0,-0.75,0.25","observed":"0,0,-0.75,0.25"},
+            {"metric":"end sample 1","unit":"samples","expected":14400,"observed":14400},
+            {"metric":"selected checkpoint","unit":"ms","expected":300,"observed":300},
+            {"metric":"checkpoints","expected":"100,200,300,400,450","observed":"100,200,300,400,450"},
+            {"metric":"sub-blocks","expected":"19,19,19,19,10","observed":"19,19,19,19,10"},
+            {"metric":"peak sample","expected":21503,"observed":21503},
+            {"metric":"peak channel","expected":0,"observed":0}
+          ]
+        },
+        {
+          "id": "waveform/file-end",
+          "checks": [
+            {"metric":"frames 0..4799","expected":"-0.5,0.75,-0.375,0.5","observed":"-0.5,0.75,-0.375,0.5"},
+            {"metric":"end sample 0","unit":"samples","expected":4800,"observed":4800},
+            {"metric":"frames 4800..9599","expected":"-0.625,0.875,0,0","observed":"-0.625,0.875,0,0"},
+            {"metric":"end sample 1","unit":"samples","expected":9600,"observed":9600},
+            {"metric":"frames 9600..14399","expected":"0,0,-0.75,0.25","observed":"0,0,-0.75,0.25"},
+            {"metric":"end sample 2","unit":"samples","expected":14400,"observed":14400},
+            {"metric":"frames 14400..19199","expected":"-0.25,0.375,0,0","observed":"-0.25,0.375,0,0"},
+            {"metric":"end sample 3","unit":"samples","expected":19200,"observed":19200},
+            {"metric":"frames 19200..21599","expected":"-0.9375,0,0,0.9375","observed":"-0.9375,0,0,0.9375"},
+            {"metric":"end sample 4","unit":"samples","expected":21600,"observed":21600},
+            {"metric":"selected checkpoint","unit":"ms","expected":450,"observed":450},
+            {"metric":"checkpoints","expected":"100,200,300,400,450","observed":"100,200,300,400,450"},
+            {"metric":"sub-blocks","expected":"19,19,19,19,10","observed":"19,19,19,19,10"},
+            {"metric":"peak sample","expected":21503,"observed":21503},
+            {"metric":"peak channel","expected":0,"observed":0}
+          ]
+        },
+        {
+          "id": "spectrogram/steps",
+          "checks": [
+            {"metric":"timeline","expected":"100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000,2100,2200,2300,2400","observed":"100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000,2100,2200,2300,2400"},
+            {"metric":"gap time","expected":null,"observed":null},
+            {"metric":"gap alpha","expected":0,"observed":0},
+            {"metric":"gap cursor","expected":null,"observed":null},
+            {"metric":"ridges","expected":20,"observed":20},
+            {"metric":"triangles","expected":5724,"observed":5724},
+            {"metric":"gap bridged","expected":false,"observed":false},
+            {"metric":"long zoom","expected":"400,1000,gap,2200","observed":"400,1000,gap,2200"},
+            {"metric":"400 ms / left","expected":750,"observed":750},
+            {"metric":"400 ms / right","expected":3000,"observed":3000},
+            {"metric":"400 ms / 2D","unit":"dB","expected":-13.495112497836532,"min":-13.496112497836531,"max":-13.494112497836532,"observed":-13.495112497836532},
+            {"metric":"400 ms / pixel","expected":214,"observed":214},
+            {"metric":"400 ms / cursor","expected":"-13.5 dB","observed":"-13.5 dB"},
+            {"metric":"400 ms / time","expected":"00:00:00.400","observed":"00:00:00.400"},
+            {"metric":"400 ms / vertex time","unit":"ratio","expected":0.125,"min":0.124999,"max":0.125001,"observed":0.125},
+            {"metric":"400 ms / vertex frequency","unit":"ratio","expected":0.6729559748427673,"min":0.6729549748427672,"max":0.6729569748427673,"observed":0.6729559898376465},
+            {"metric":"400 ms / vertex height","unit":"ratio","expected":0.8393438988352794,"min":0.8393428988352793,"max":0.8393448988352794,"observed":0.8393439054489136},
+            {"metric":"800 ms / left","expected":937.5,"observed":937.5},
+            {"metric":"800 ms / right","expected":3000,"observed":3000},
+            {"metric":"800 ms / 2D","unit":"dB","expected":-12.529328213174445,"min":-12.530328213174444,"max":-12.528328213174445,"observed":-12.529328213174445},
+            {"metric":"800 ms / pixel","expected":217,"observed":217},
+            {"metric":"800 ms / cursor","expected":"-12.5 dB","observed":"-12.5 dB"},
+            {"metric":"800 ms / time","expected":"00:00:00.800","observed":"00:00:00.800"},
+            {"metric":"800 ms / vertex time","unit":"ratio","expected":0.2916666666666667,"min":0.2916656666666667,"max":0.29166766666666666,"observed":0.2916666567325592},
+            {"metric":"800 ms / vertex frequency","unit":"ratio","expected":0.559748427672956,"min":0.5597474276729559,"max":0.559749427672956,"observed":0.5597484111785889},
+            {"metric":"800 ms / vertex height","unit":"ratio","expected":0.8508413307955424,"min":0.8508403307955423,"max":0.8508423307955424,"observed":0.8508413434028625},
+            {"metric":"1200 ms / left","expected":1125,"observed":1125},
+            {"metric":"1200 ms / right","expected":3000,"observed":3000},
+            {"metric":"1200 ms / 2D","unit":"dB","expected":-11.740224995673064,"min":-11.741224995673063,"max":-11.739224995673064,"observed":-11.740224995673064},
+            {"metric":"1200 ms / pixel","expected":219,"observed":219},
+            {"metric":"1200 ms / cursor","expected":"-11.7 dB","observed":"-11.7 dB"},
+            {"metric":"1200 ms / time","expected":"00:00:01.200","observed":"00:00:01.200"},
+            {"metric":"1200 ms / vertex time","unit":"ratio","expected":0.4583333333333333,"min":0.45833233333333334,"max":0.4583343333333333,"observed":0.4583333432674408},
+            {"metric":"1200 ms / vertex frequency","unit":"ratio","expected":0.4716981132075472,"min":0.4716971132075472,"max":0.47169911320754715,"observed":0.4716981053352356},
+            {"metric":"1200 ms / vertex height","unit":"ratio","expected":0.8602354167181778,"min":0.8602344167181778,"max":0.8602364167181779,"observed":0.8602353930473328},
+            {"metric":"1600 ms / left","expected":1312.5,"observed":1312.5},
+            {"metric":"1600 ms / right","expected":3000,"observed":3000},
+            {"metric":"2000 ms / left","expected":1500,"observed":1500},
+            {"metric":"2000 ms / right","expected":3000,"observed":3000},
+            {"metric":"2000 ms / 2D","unit":"dB","expected":-10.495112497836532,"min":-10.496112497836531,"max":-10.494112497836532,"observed":-10.495112497836532},
+            {"metric":"2000 ms / pixel","expected":223,"observed":223},
+            {"metric":"2000 ms / cursor","expected":"-10.5 dB","observed":"-10.5 dB"},
+            {"metric":"2000 ms / time","expected":"00:00:02.000","observed":"00:00:02.000"},
+            {"metric":"2000 ms / vertex time","unit":"ratio","expected":0.7916666666666666,"min":0.7916656666666666,"max":0.7916676666666667,"observed":0.7916666865348816},
+            {"metric":"2000 ms / vertex frequency","unit":"ratio","expected":0.3333333333333333,"min":0.33333233333333334,"max":0.3333343333333333,"observed":0.3333333432674408},
+            {"metric":"2000 ms / vertex height","unit":"ratio","expected":0.8750581845495651,"min":0.875057184549565,"max":0.8750591845495651,"observed":0.8750581741333008},
+            {"metric":"2400 ms / left","expected":1687.5,"observed":1687.5},
+            {"metric":"2400 ms / right","expected":3000,"observed":3000},
+            {"metric":"2400 ms / 2D","unit":"dB","expected":-9.985337493509594,"min":-9.986337493509593,"max":-9.984337493509594,"observed":-9.985337493509594},
+            {"metric":"2400 ms / pixel","expected":225,"observed":225},
+            {"metric":"2400 ms / cursor","expected":"-10.0 dB","observed":"-10.0 dB"},
+            {"metric":"2400 ms / time","expected":"00:00:02.400","observed":"00:00:02.400"},
+            {"metric":"2400 ms / vertex time","unit":"ratio","expected":0.9583333333333334,"min":0.9583323333333333,"max":0.9583343333333334,"observed":0.9583333134651184},
+            {"metric":"2400 ms / vertex frequency","unit":"ratio","expected":0.27672955974842767,"min":0.2767285597484277,"max":0.27673055974842764,"observed":0.276729553937912},
+            {"metric":"2400 ms / vertex height","unit":"ratio","expected":0.8811269346010763,"min":0.8811259346010762,"max":0.8811279346010763,"observed":0.8811269402503967}
+          ]
+        },
+        {
+          "id": "spectrogram/replay",
+          "checks": [
+            {"metric":"frozen","expected":3,"observed":3},
+            {"metric":"expired","expected":true,"observed":true},
+            {"metric":"cursor before","expected":"750 Hz","observed":"750 Hz"},
+            {"metric":"cursor after","expected":null,"observed":null},
+            {"metric":"snapshot","expected":"-13.5 dB","observed":"-13.5 dB"},
+            {"metric":"latest","expected":2400,"observed":2400}
+          ]
+        },
+        {
+          "id": "spectrogram/tilt",
+          "checks": [
+            {"metric":"winner","expected":2000,"observed":2000},
+            {"metric":"level","expected":-28,"observed":-28},
+            {"metric":"interpolated","unit":"dB","expected":-29,"min":-29.0000001,"max":-28.9999999,"observed":-29},
+            {"metric":"time","expected":0.75,"observed":0.75},
+            {"metric":"frequency","expected":0.25,"observed":0.25}
+          ]
+        },
+        {
+          "id": "waveform/centroid",
+          "checks": [
+            {"metric":"Live centroid L","unit":"Hz","expected":900,"min":899.99,"max":900.01,"observed":900},
+            {"metric":"Live centroid R","unit":"Hz","expected":3000,"min":2999.99,"max":3000.01,"observed":3000},
+            {"metric":"Live dominant L","expected":750,"observed":750},
+            {"metric":"Live samples","expected":192000,"observed":192000},
+            {"metric":"File centroid L","unit":"Hz","expected":900,"min":899.99,"max":900.01,"observed":900},
+            {"metric":"File centroid R","unit":"Hz","expected":3000,"min":2999.99,"max":3000.01,"observed":3000},
+            {"metric":"File dominant L","expected":750,"observed":750},
+            {"metric":"File samples","expected":192000,"observed":192000}
+          ]
+        },
+        {
+          "id": "stats/raw",
+          "checks": [
+            {"metric":"Live samples","expected":192000,"observed":192000},
+            {"metric":"File samples","expected":192000,"observed":192000},
+            {"metric":"File time","expected":4000,"observed":4000},
+            {"metric":"same sequence","expected":true,"observed":true},
+            {"metric":"peak sample","expected":11,"observed":11},
+            {"metric":"CSV channel","expected":1,"observed":1},
+            {"metric":"CSV peak time","unit":"s","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Live peak L","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":-1.7763568394002505e-15},
+            {"metric":"JSON peak L","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":-1.7763568394002505e-15},
+            {"metric":"CSV peak L","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":-1.7763568394002505e-15},
+            {"metric":"Live peak R","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON peak R","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV peak R","unit":"dBFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats integrated","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent integrated","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"File integrated","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON integrated","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV integrated","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats truePeak","unit":"dBTP","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent truePeak","unit":"dBTP","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"File truePeak","unit":"dBTP","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON truePeak","unit":"dBTP","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV truePeak","unit":"dBTP","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats momentaryMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent momentaryMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"File momentaryMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON momentaryMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV momentaryMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats shortTermMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent shortTermMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"File shortTermMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON shortTermMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV shortTermMax","unit":"LUFS","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats lra","unit":"LU","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent lra","unit":"LU","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"File lra","unit":"LU","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"JSON lra","unit":"LU","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"CSV lra","unit":"LU","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Stats psr","unit":"dB","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent psr","unit":"dB","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"psr","expected":"2.8","observed":"2.8"},
+            {"metric":"Stats plr","unit":"dB","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"Agent plr","unit":"dB","expected":0,"min":-1e-9,"max":1e-9,"observed":0},
+            {"metric":"plr","expected":"2.8","observed":"2.8"}
+          ]
+        },
+        {
+          "id": "stats/profile-ok",
+          "checks": [
+            {"metric":"raw below threshold","expected":true,"observed":true},
+            {"metric":"Stats","expected":"-18.6","observed":"-18.6"},
+            {"metric":"File Stats","expected":"-18.6","observed":"-18.6"},
+            {"metric":"profile","expected":"ok","observed":"ok"},
+            {"metric":"measurement","expected":"ok","observed":"ok"},
+            {"metric":"report","expected":"ok","observed":"ok"},
+            {"metric":"CSV","expected":"ok","observed":"ok"}
+          ]
+        },
+        {
+          "id": "stats/profile-fail",
+          "checks": [
+            {"metric":"raw below threshold","expected":true,"observed":true},
+            {"metric":"Stats","expected":"-18.6","observed":"-18.6"},
+            {"metric":"File Stats","expected":"-18.6","observed":"-18.6"},
+            {"metric":"profile","expected":"fail","observed":"fail"},
+            {"metric":"measurement","expected":"fail","observed":"fail"},
+            {"metric":"report","expected":"fail","observed":"fail"},
+            {"metric":"CSV","expected":"fail","observed":"fail"}
+          ]
+        },
+        {
+          "id": "stats/unavailable",
+          "checks": [
+            {"metric":"warm-up","expected":null,"observed":null},
+            {"metric":"reason","expected":"notReady","observed":"notReady"},
+            {"metric":"at limit","expected":"fresh","observed":"fresh"},
+            {"metric":"past limit","expected":"stale","observed":"stale"},
+            {"metric":"limited","expected":"loudness.integratedLufs,loudness.plrDb","observed":"loudness.integratedLufs,loudness.plrDb"},
+            {"metric":"disabled","expected":"notEnabled","observed":"notEnabled"},
+            {"metric":"Live failure","expected":"detectorError","observed":"detectorError"},
+            {"metric":"File failure","expected":"detectorFailed","observed":"detectorFailed"},
+            {"metric":"File value","expected":null,"observed":null},
+            {"metric":"CSV failure","expected":"detectorFailed","observed":"detectorFailed"},
+            {"metric":"CSV value","expected":"","observed":""}
+          ]
+        }
+      ]
+    }
+  },
+  "environment": {
+    "revision": "0f0ba7b777a776faa598e2d9b23d4e5856028155",
+    "platform": "win32-x64",
+    "node": "v24.22.3",
+    "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  }
+}

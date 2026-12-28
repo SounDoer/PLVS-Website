@@ -13,6 +13,7 @@ import {
 } from "node:path";
 import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
+import { isExternalLink } from "./external-links.mjs";
 
 const REQUIRED_PATHS = [
   "index.html",
@@ -117,6 +118,15 @@ export async function validateWebsite(directory) {
   for (const htmlPath of htmlFiles) {
     const html = await readFile(htmlPath, "utf8");
     const document = new JSDOM(html).window.document;
+    for (const link of document.querySelectorAll("a[href]")) {
+      const href = link.getAttribute("href");
+      if (
+        isExternalLink(href) &&
+        (link.target !== "_blank" || !link.relList.contains("noopener"))
+      ) {
+        throw new Error(`External link must open separately in ${relative(root, htmlPath)}: ${href}`);
+      }
+    }
     const references = [...document.querySelectorAll("[href], [src], [srcset]")].flatMap(
       (element) => [
         ...[element.getAttribute("href"), element.getAttribute("src")].filter(Boolean),

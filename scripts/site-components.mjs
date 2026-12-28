@@ -18,6 +18,13 @@ export function siteNavigation(active = "sharesets") {
   </nav>`;
 }
 
+export function pageNavigation(active) {
+  return siteNavigation(active).replace(
+    '<a href="/sharesets/">Sharesets</a>',
+    '<!-- SHARESETS_NAV_START --><a href="/sharesets/">Sharesets</a><!-- SHARESETS_NAV_END -->',
+  );
+}
+
 export function resourceCard({
   attributes,
   href,

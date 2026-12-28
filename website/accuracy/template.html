@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{SYSTEM}} Measurement Accuracy Report · PLVS {{VERSION}}{{BUILD_LABEL}}</title>
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <meta
+      name="description"
+      content="Compare readings from PLVS {{VERSION}}{{BUILD_LABEL}} on {{SYSTEM}} with reference values for loudness, range and True Peak. Explore the test cases and reproduce the measurements."
+    />
+    <link rel="stylesheet" href="/assets/site-components.css" />
+    <link rel="stylesheet" href="/assets/site-chrome.css" />
+    <link rel="stylesheet" href="/assets/accuracy.css" />
+    <link rel="stylesheet" href="/assets/back-to-top.css" />
+    <script type="module">
+      import { enhanceSiteNavigation } from "/assets/site-navigation.js";
+      import { enhanceBackToTop } from "/assets/back-to-top.js";
+      enhanceSiteNavigation(document.querySelector("[data-site-navigation]"));
+      enhanceBackToTop();
+    </script>
+  </head>
+  <body class="site-background">
+    {{NAVIGATION}}
+    <main>
+      <header>
+        <h1>Measurement Accuracy Report</h1>
+        <p class="meta">
+          <span>PLVS {{VERSION}}{{BUILD_LABEL}}</span><span>{{SYSTEM}} {{ARCH}}</span><span>Tested {{TEST_DATE}} UTC</span>
+        </p>
+        {{PLATFORMS}}
+        <ul class="totals">
+          <li><strong>{{COMPARISONS}}</strong> Checks</li>
+          <li><strong>{{CASES}}</strong> Test Cases</li>
+          <li class="pass">{{TICK}}All Passed</li>
+        </ul>
+      </header>
+
+      {{LOUDNESS}}
+      {{SIGNAL_GROUPS}}
+
+      <section class="notes" aria-labelledby="notes">
+        <h2 id="notes">About These Tests</h2>
+        <p>These results apply to the signals we tested. They do not cover audio capture hardware
+          or speech detection, and they do not constitute third-party certification.</p>
+
+        <details id="coverage">
+          <summary>Test Methodology<span class="chevron" aria-hidden="true"></span></summary>
+          <p>Each row counts individual readings for that measurement. The totals above cover
+            all five suites, including timing, display and export checks. A test case may
+            include several checks. The File suite excludes eight unscored summaries
+            from its count. Four of those files have separate timing tests.</p>
+          <p>We use full precision for all checks and round values for display. Max Error shows
+            the largest absolute difference from the target. True Peak retains its sign because
+            its upper and lower limits differ. Expand a measurement to see signed errors
+            calculated as the PLVS reading minus the target.</p>
+          <ul class="suites">{{BREAKDOWN}}</ul>
+          <p>RMS covers a reference tone and active channels in 7.1.4 signals. Phase correlation
+            covers three reference angles and 16 stereo signals. Stereo position, correlation
+            and spatial centre use unitless values. The spatial centre checks compare three
+            coordinates for each active group of speakers. The spectrum frequency test measures
+            the offset from the expected peak in FFT bins.</p>
+        </details>
+
+        <details id="references">
+          <summary>Standards and References<span class="chevron" aria-hidden="true"></span></summary>
+          <p>For loudness and True Peak we made {{EBU_COUNT}} comparisons across {{EBU_FILES}} files
+            from the <a href="https://tech.ebu.ch/publications/ebu_loudness_test_set" target="_blank" rel="noopener">EBU Loudness
+            Test Set v5.0</a> (©&nbsp;EBU). Targets and limits come from Table 1 of
+            <a href="https://tech.ebu.ch/docs/tech/tech3341.pdf" target="_blank" rel="noopener">EBU Tech 3341</a> and
+            <a href="https://tech.ebu.ch/docs/tech/tech3342.pdf" target="_blank" rel="noopener">3342</a> (both v4).</p>
+          <p>The file tests also include two
+            <a href="https://www.itu.int/oth/R1102000001/en" target="_blank" rel="noopener">ITU-R BS.2217 channel checks</a>
+            and one <a href="https://qc.ebu.io/testmaterials/62/" target="_blank" rel="noopener">EBU 7.1.4 ADM file</a>.
+            Of the eight remaining EBU files, four are supplementary signals. The timing suite
+            checks the other four on both Live and File paths. It verifies the 100 ms spacing
+            between readings and checks loudness at the specified times.</p>
+          <p>The other tables use our engineering tolerances for generated signals. Separately,
+            we compared PLVS with the ebur128 filter in FFmpeg {{REFERENCE}} on mono, stereo
+            and 5.1 signals. Both independent tests passed and are separate from the
+            {{COMPARISONS}} checks above.</p>
+        </details>
+
+        <details id="environment">
+          <summary>Test Environment<span class="chevron" aria-hidden="true"></span></summary>
+          <dl>
+            <dt>Build</dt><dd>PLVS {{VERSION}}{{BUILD_LABEL}} · commit {{COMMIT}}</dd>
+            <dt>Platform</dt><dd>{{SYSTEM}} {{ARCH}}</dd>
+            <dt>Test date</dt><dd>{{TEST_DATE}} UTC</dd>
+            <dt>Toolchain</dt><dd>Node {{NODE}} · Rust {{RUST}}</dd>
+            <dt>Decoder</dt><dd>Bundled FFmpeg {{DECODER}}</dd>
+            <dt>Reference</dt><dd>FFmpeg {{REFERENCE}} · ebur128</dd>
+          </dl>
+        </details>
+
+        <details id="limitations">
+          <summary>Known Limitations<span class="chevron" aria-hidden="true"></span></summary>
+          <p>The published limits apply to the selected signals. Errors on other audio may
+            differ. Live tests feed samples directly to the meter. Devices, routing, long-term
+            drift and screen rendering need separate tests.</p>
+          <p>Dialogue tests use predefined speech intervals. They check how PLVS measures
+            loudness within those intervals. They cannot tell us how accurately a detector
+            identifies speech.</p>
+          <p>The decoder found audio in all 12 ADM channels but reported an unknown loudness
+            layout. Channel count alone cannot confirm correct loudness weighting.</p>
+        </details>
+
+        <details id="reproduce">
+          <summary>Reproduce the Tests<span class="chevron" aria-hidden="true"></span></summary>
+          <p>Use a clean checkout of {{COMMIT}} and follow the
+            <a href="{{SOURCE}}/CONTRIBUTING.md" target="_blank" rel="noopener">development setup</a>.</p>
+          <h3>Generated signals</h3>
+          <p>These three suites generate their own inputs. No capture device is required.</p>
+          <pre tabindex="0"><code>npm run verify:metering
+npm run verify:metering -- --suite analysis
+npm run verify:metering -- --suite display</code></pre>
+          <h3>Independent comparison</h3>
+          <p>
+            Set <code>PLVS_REFERENCE_FFMPEG</code> to the absolute path of a full FFmpeg
+            build with the ebur128 filter.
+          </p>
+          <pre tabindex="0"><code>npm run verify:loudness-reference</code></pre>
+          <h3>Publisher signals</h3>
+          <p>
+            Obtain the original files for permitted testing under the publishers’ terms, including the
+            <a
+              href="https://tech.ebu.ch/files/live/sites/tech/files/shared/testmaterial/use%20of%20EBU%20AUDIO%20test%20sequences.pdf" target="_blank" rel="noopener"
+              >EBU terms of use</a
+            >. Follow the
+            <a
+              href="{{SOURCE}}/docs/visual-and-capture-validation.md#file-layouts-and-official-audio-references" target="_blank" rel="noopener"
+              >media setup</a
+            >
+            and replace <code>MEDIA_ROOT</code> with your local directory. The File suite checks the
+            four input hashes before measurement.
+          </p>
+          <pre tabindex="0"><code>npm run ffmpeg:fetch
+cargo build --manifest-path src-tauri/Cargo.toml --profile harness --bin plvs --features capture-harness
+npm run verify:metering -- --suite official --media "MEDIA_ROOT"
+npm run verify:metering -- --suite timing --media "MEDIA_ROOT"</code></pre>
+          <p>
+            Compare each <code>report.json</code> with the download below by {{LOOKUP}}suite,
+            case ID and metric. Each range uses inclusive bounds. Other checks require an
+            exact match or a finite value. Observation-only rows have no checks. For automated
+            baseline comparisons, save the original reports as described in the
+            <a href="{{SOURCE}}/docs/testing/metering.md" target="_blank" rel="noopener">metering guide</a>.
+          </p>
+        </details>
+      </section>
+      <div class="download">
+        <a href="/accuracy/readings.json" download="plvs-{{SHORT_SHA}}-readings.json">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+          </svg>
+          Download Test Data (JSON)
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

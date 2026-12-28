@@ -2,6 +2,7 @@ import { presetExtraDetails, presetPanels } from "./preset-presentation.mjs";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, extname, join, resolve } from "node:path";
 import { marked } from "marked";
+import { externalLinks } from "./external-links.mjs";
 import {
   escapeHtml,
   siteNavigation,
@@ -233,7 +234,7 @@ function renderReferences(references) {
   return `<section class="profile-sources"><h2>Sources</h2><div class="source-list">${references
     .map(
       (reference) =>
-        `<article class="source-card"><h3><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener">${escapeHtml(reference.title)}</a></h3><p class="source-meta">${escapeHtml(reference.publisher)}${reference.edition ? ` · ${escapeHtml(reference.edition)}` : ""}</p><div class="markdown">${marked.parse(reference.relevanceMarkdown)}</div></article>`,
+        `<article class="source-card"><h3><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener">${escapeHtml(reference.title)}</a></h3><p class="source-meta">${escapeHtml(reference.publisher)}${reference.edition ? ` · ${escapeHtml(reference.edition)}` : ""}</p><div class="markdown">${externalLinks(marked.parse(reference.relevanceMarkdown))}</div></article>`,
     )
     .join("")}</div></section>`;
 }
@@ -267,7 +268,7 @@ function detailPage(listing, { modules, stats }) {
   const previews = current?.previews ?? [];
   const author = listing.author
     ? listing.author.url
-      ? `<a href="${escapeHtml(listing.author.url)}" rel="author noopener">${escapeHtml(listing.author.name)}</a>`
+      ? externalLinks(`<a href="${escapeHtml(listing.author.url)}" rel="author">${escapeHtml(listing.author.name)}</a>`)
       : escapeHtml(listing.author.name)
     : "PLVS curators";
   const currentDownload =
@@ -300,7 +301,7 @@ function detailPage(listing, { modules, stats }) {
           : "";
       return `<article class="release">
         <div><h3>Release ${release.number}</h3>${currentLabel}<p>${escapeHtml(release.publishedAt)} · ${escapeHtml(release.status)}</p>${historicalLink}</div>
-        <div class="markdown">${marked.parse(release.notesMarkdown)}</div>
+        <div class="markdown">${externalLinks(marked.parse(release.notesMarkdown))}</div>
         ${releaseAction}
       </article>`;
     })
@@ -324,14 +325,14 @@ function detailPage(listing, { modules, stats }) {
         </div>`
               : ""
         }
-        <header class="theme-summary"><h1>${escapeHtml(listing.title)}</h1><p class="byline">By ${author}</p>${isProfile ? `<p class="lede">${escapeHtml(listing.summary)}</p>` : isPreset ? `<div class="lede profile-description">${marked.parse(listing.descriptionMarkdown)}</div>` : `<p class="lede">${escapeHtml(listing.summary)}</p>`}${listing.tags.length ? `<div class="theme-tags" aria-label="Tags">${listing.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}${primaryAction.replace(/Download \.\w+</, "Download<")}
+        <header class="theme-summary"><h1>${escapeHtml(listing.title)}</h1><p class="byline">By ${author}</p>${isProfile ? `<p class="lede">${escapeHtml(listing.summary)}</p>` : isPreset ? `<div class="lede profile-description">${externalLinks(marked.parse(listing.descriptionMarkdown))}</div>` : `<p class="lede">${escapeHtml(listing.summary)}</p>`}${listing.tags.length ? `<div class="theme-tags" aria-label="Tags">${listing.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}</div>` : ""}${primaryAction.replace(/Download \.\w+</, "Download<")}
           ${!isIncluded && !current ? `<p class="withdrawn">No current release is available.</p>` : ""}
           ${!isPreset && metadata?.dependencies.length ? `<div class="theme-requirements"><h2>Required Items</h2>${renderDependencies(metadata)}</div>` : ""}
         </header>
       </div>
       <div class="theme-more">
         ${!isIncluded && current ? `<section class="theme-how"><h2>How to Use</h2><p><strong>Copy ${copyNoun}</strong>, then paste in PLVS outside a text field to review the import.</p><p>Or download the file and choose <strong>Settings → Saved Items → Import…</strong>.</p><p>Confirm the import, then ${isPreset ? "apply the Preset from your Library" : isProfile ? "select the Profile in PLVS" : "apply the Theme from your Library"}.${isProfile || isPreset ? " Importing does not apply it automatically." : ""}</p></section>` : ""}
-        <section${isProfile ? ' id="profile-details"' : ""}><h2>Details</h2>${isProfile ? `<div class="markdown profile-guidance">${marked.parse(listing.descriptionMarkdown)}</div>` : ""}${metadata ? `<div class="theme-facts">${isProfile ? profileDetails(profile, stats) : ""}<dl>${isIncluded ? "<div><dt>Availability</dt><dd>Included with PLVS</dd></div>" : ""}${isProfile ? "" : isPreset ? renderPresetDetails(metadata, modules) : renderSummary(metadata.content.summary)}${isPreset && listing.preset ? presetExtraDetails(listing.preset, stats) : ""}${isIncluded ? "" : `<div><dt>File Size</dt><dd>${metadata.artifact.byteLength.toLocaleString("en-US")} bytes</dd></div>`}</dl></div>${isIncluded ? "" : `<details class="theme-checksum"><summary>File Checksum</summary><p class="hash">${escapeHtml(metadata.artifact.sha256)}</p></details>`}` : `<p class="muted">No current release is available.</p>`}</section>
+        <section${isProfile ? ' id="profile-details"' : ""}><h2>Details</h2>${isProfile ? `<div class="markdown profile-guidance">${externalLinks(marked.parse(listing.descriptionMarkdown))}</div>` : ""}${metadata ? `<div class="theme-facts">${isProfile ? profileDetails(profile, stats) : ""}<dl>${isIncluded ? "<div><dt>Availability</dt><dd>Included with PLVS</dd></div>" : ""}${isProfile ? "" : isPreset ? renderPresetDetails(metadata, modules) : renderSummary(metadata.content.summary)}${isPreset && listing.preset ? presetExtraDetails(listing.preset, stats) : ""}${isIncluded ? "" : `<div><dt>File Size</dt><dd>${metadata.artifact.byteLength.toLocaleString("en-US")} bytes</dd></div>`}</dl></div>${isIncluded ? "" : `<details class="theme-checksum"><summary>File Checksum</summary><p class="hash">${escapeHtml(metadata.artifact.sha256)}</p></details>`}` : `<p class="muted">No current release is available.</p>`}</section>
       </div>
       ${renderReferences(listing.references)}
       ${isPreset && listing.preset ? presetPanels(listing.preset, { modules, stats }) : ""}
@@ -353,6 +354,9 @@ async function gateSharesetsNavigation(siteDirectory, visible) {
   if (!siteDirectory) return;
   for (const relativePath of [
     "index.html",
+    join("accuracy", "index.html"),
+    join("accuracy", "macos", "index.html"),
+    join("accuracy", "linux", "index.html"),
     join("docs", "index.html"),
     join("privacy", "index.html"),
   ]) {

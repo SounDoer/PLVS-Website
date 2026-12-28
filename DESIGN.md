@@ -20,6 +20,12 @@ The documentation generator uses the shared navigation renderer with Docs marked
 Guide content and chapter anchors continue to come from `docs/user/`.
 The Privacy page uses shared typography and navigation, with its 760px reading column and policy
 callout in `website/assets/privacy.css`. Presentation changes do not change its effective date.
+The Measurement Accuracy page opens directly on the tested build, platform, date
+and totals for that run. It separates EBU limits from generated signal tests.
+The five measurement groups share the same columns for test counts, tolerances, maximum
+errors and results. Each row expands to a signed error plot and a table of readings.
+The methodology, sources, environment, limitations and reproduction steps use native
+disclosures. Key limitations remain visible above them.
 
 ## Agreed foundation
 

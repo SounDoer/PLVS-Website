@@ -13,6 +13,8 @@ import { setTimeout as delay } from "node:timers/promises";
 
 import { buildSharesetsSite } from "./build-sharesets-site.mjs";
 import { buildDocsPage } from "./build-user-docs.mjs";
+import { buildAccuracyPages } from "./build-accuracy.mjs";
+import { externalLinks } from "./external-links.mjs";
 import {
   assertSafeWebsiteOutput,
   validateWebsite,
@@ -164,6 +166,24 @@ export async function buildWebsite({
       homepage,
       pinHomepageRelease(await readFile(homepage, "utf8"), manifest),
     );
+    const accuracy = join(staging, "accuracy");
+    const readings = join(accuracy, "readings.json");
+    if (Object.hasOwn(manifest, "metering")) {
+      if (manifest.metering !== "metering.json") throw Error("Invalid metering attachment");
+      await cp(join(inputs, "metering.json"), readings);
+    }
+    const pages = buildAccuracyPages(
+      await readFile(join(accuracy, "template.html"), "utf8"),
+      JSON.parse(await readFile(readings, "utf8")),
+      manifest,
+    );
+    await rm(join(accuracy, "template.html"));
+    await writeFile(join(accuracy, "index.html"), pages.report);
+    for (const [platform, html] of Object.entries(pages.additional ?? {})) {
+      const directory = join(accuracy, platform);
+      await mkdir(directory);
+      await writeFile(join(directory, "index.html"), html);
+    }
     await mkdir(join(staging, "docs"), { recursive: true });
     await writeFile(
       join(staging, "docs", "index.html"),
@@ -197,7 +217,7 @@ export async function buildWebsite({
     }
     await writeFile(
       policyPage,
-      policyTemplate.replace(policyPlaceholder, () => policyBody),
+      policyTemplate.replace(policyPlaceholder, () => externalLinks(policyBody)),
     );
     await buildSharesetsSite({
       catalogueDirectory,

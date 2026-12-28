@@ -44,6 +44,31 @@ tools in PLVS write reviewed assets into this checkout. Source PNGs and provenan
 `website/assets/raw/` are kept for reproducibility and excluded from published output.
 See [DESIGN.md](DESIGN.md) for presentation rules.
 
+### Measurement Accuracy
+
+The footer opens the Windows measurement report directly at `/accuracy/`.
+Release reports add `/accuracy/macos/` and `/accuracy/linux/`.
+The report shows the tested version, UTC dates, platform, totals and error limits.
+The downloadable JSON retains full precision and the EBU credit.
+
+When the PLVS input manifest specifies `metering.json`, the build requires that attachment.
+It verifies the product SHA and version, platform coverage, reference tests, reviewed rules
+and measured values before replacing the historical snapshot in staging. The stable release
+runs the same renderer with the reviewed website commit before creating its draft.
+
+```sh
+node scripts/build-accuracy.mjs <metering.json> <product-version> <product-sha>
+```
+
+For a local review, set `PLVS_METERING_REPORT` when running the PLVS exporter and build
+with its resulting inputs. For older bundles without the field, the site shows the
+[historical Windows measurement](https://github.com/SounDoer/PLVS/blob/0f0ba7b777a776faa598e2d9b23d4e5856028155/docs/testing/metering.md)
+with its original date and version. The five historical reports can be projected offline
+with `node scripts/prepare-accuracy.mjs core.json official.json timing.json analysis.json display.json`.
+Do not overwrite the historical snapshot for a new release. Review case definition changes
+alongside the methodology and tests. Keep publisher media, local paths and raw reports out
+of the site. Capture, drift and speech detection have separate acceptance criteria.
+
 ## Publish
 
 Review the candidate against the live website and wait for successful push CI on its exact SHA.

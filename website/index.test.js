@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { JSDOM } from "jsdom";
 import { describe, expect, test } from "vitest";
 import { pinHomepageRelease } from "../scripts/build-website.mjs";
 
@@ -22,6 +23,14 @@ describe("website homepage navigation", () => {
 
   test("links to the docs subpage from the nav", () => {
     expect(html).toContain('href="docs/"');
+  });
+
+  test("places Accuracy immediately before Licenses in the footer only", () => {
+    const { document } = new JSDOM(html).window;
+    const links = document.querySelectorAll('a[href="accuracy/"]');
+    expect(links).toHaveLength(1);
+    expect(links[0].closest("footer")).not.toBeNull();
+    expect(links[0].nextElementSibling.textContent.trim()).toBe("Licenses");
   });
 });
 

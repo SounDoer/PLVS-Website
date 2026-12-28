@@ -3,7 +3,8 @@ import { basename, join } from "node:path";
 
 import { Marked } from "marked";
 
-import { siteNavigation } from "./site-components.mjs";
+import { pageNavigation } from "./site-components.mjs";
+import { externalLinks } from "./external-links.mjs";
 
 /**
  * Renders the Markdown user guide in `docs/user/` into the website's docs page. The Markdown is the
@@ -72,7 +73,7 @@ export function renderChapter(markdown, slug, chapterSlugs, productSha, standalo
       },
     },
   });
-  return `<section class="docs-section" id="${slug}">\n${marked.parse(markdown)}</section>`;
+  return `<section class="docs-section" id="${slug}">\n${externalLinks(marked.parse(markdown))}</section>`;
 }
 
 function resolveHref(href, chapterSlugs, productSha, slug) {
@@ -128,13 +129,7 @@ export function buildDocsPage({ root, guideDirectory, productSha, troubleshootin
           "Find steps for the message shown in Status.",
         )
     : template)
-    .replace(
-      "<!-- SITE_NAVIGATION -->",
-      siteNavigation("docs").replace(
-        '<a href="/sharesets/">Sharesets</a>',
-        '<!-- SHARESETS_NAV_START --><a href="/sharesets/">Sharesets</a><!-- SHARESETS_NAV_END -->',
-      ),
-    )
+    .replace("<!-- SITE_NAVIGATION -->", pageNavigation("docs"))
     .replace("<!-- USER_DOCS_SIDEBAR -->", sidebar)
     .replace("<!-- USER_DOCS_CONTENT -->", content);
 }
