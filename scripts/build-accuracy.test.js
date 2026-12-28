@@ -229,6 +229,20 @@ test("one release displays per-platform counts, actual UTC dates and separate me
   }
 });
 
+test("renders bounded distribution versions of the reference FFmpeg", () => {
+  const fixture = releaseFixture();
+  const reference = fixture.platforms.linux.reference;
+  for (const version of ["7.1.1-1~deb13u1", "9.0.2", "n8.1-12-gabcd+build_1", "a".repeat(96)]) {
+    reference.ffmpeg = version;
+    const { additional } = buildAccuracyPages(template, fixture, manifest);
+    expect(additional.linux).toContain("FFmpeg " + version);
+  }
+  for (const version of ["~build", "a".repeat(97), "9.0 PATH", "9.0/path", "9.0<tag>"]) {
+    reference.ffmpeg = version;
+    expect(() => buildAccuracyPages(template, fixture, manifest)).toThrow();
+  }
+});
+
 test("no missing or mismatched report can receive the all-pass headline", () => {
   for (const mutate of [
     (data) => delete data.platforms.macos,

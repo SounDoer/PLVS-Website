@@ -372,7 +372,7 @@ export function buildAccuracyPages(template, snapshot, manifest) {
     );
     assert.match(environment.node, /^v\d+\.\d+\.\d+$/);
     assert.match(environment.rust, /^rustc \d+\.\d+\.\d+ /);
-    assert.match(reference.ffmpeg, /^[a-zA-Z0-9.+_-]+$/);
+    assert.match(reference.ffmpeg, /^[a-zA-Z0-9][a-zA-Z0-9.+_~-]{0,95}$/);
     assert.deepEqual(reference.passed, [
       "compare_mono_reproduction_and_peaks_with_ffmpeg",
       "plvs_meters_agree_with_ffmpeg_ebur128",
