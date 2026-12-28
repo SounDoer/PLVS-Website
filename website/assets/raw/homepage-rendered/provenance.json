@@ -1,9 +1,9 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-12-27T12:47:21.123Z",
-  "commit": "3c16d9bc2d69267891f3843a7b659b27f385a923",
-  "chromium": "160.0.8195.19",
+  "renderedAt": "2026-12-28T09:55:10.370Z",
+  "commit": "ee1bbb7ab6d3230800efdb3ca10e87b5c27ccf78",
+  "chromium": "161.0.8219.4",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
   "recipeSha256": "8e493b8075e1b37a652c7f4507f1d693571528ee111d44fef8b4756c09897afa",
   "fixtureSha256": {
@@ -18,7 +18,7 @@
       "snapshotOffsetSec": 22,
       "width": 1590,
       "height": 880,
-      "rawSha256": "489961d8c402febc49f15b0942798edc3adfd8b719fa83623506ed3b4f1c2e99"
+      "rawSha256": "d46464cc3175138d52d83449a41da4c8dac0391e170fbd528e3ebe08e542954a"
     },
     "frequency-full": {
       "scene": "workspace",
@@ -27,7 +27,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "461e9475c52bfdb013384a9fb13601b7fc2c126f3e20ee5651da4833caeee8e9"
+      "rawSha256": "43ad9b3c180e3c0c02197cf85736aace05403add589e4a1bcd1cdf28c6317ad7"
     },
     "frequency-detail": {
       "scene": "workspace",
@@ -36,7 +36,7 @@
       "snapshotOffsetSec": 5,
       "width": 1590,
       "height": 438,
-      "rawSha256": "ba28c2359737907451cb0a1c6c26ec4f6aff20b9aa5bfecff1e2e1640584afab"
+      "rawSha256": "808c7dd63248cc8822a1424f045965cdebd39a2b87c7059d370b7464cc1e02c1"
     },
     "multichannel": {
       "scene": "workspace",
@@ -44,7 +44,7 @@
       "interfaceSize": "large",
       "width": 1590,
       "height": 795,
-      "rawSha256": "18d787ce6f4747540cfdffd5c6fd115e7b8b19f84271a68f816be5950b3133c0"
+      "rawSha256": "0002c0d5053cadf4a273b9e54d59cc3d8770393551ee06b76843ed5f86f8aa37"
     },
     "rules-editor": {
       "scene": "workspace",
@@ -52,7 +52,7 @@
       "interfaceSize": "small",
       "width": 560,
       "height": 500,
-      "rawSha256": "28875a893cee3f6472d43f19a4779d00dfdd2098f2ea05166e8037d08b4048aa"
+      "rawSha256": "421c672bc0df9e448f3b8a4dc346e0788e5fabffa5ecd799b242382bd8102b0b"
     }
   }
 }

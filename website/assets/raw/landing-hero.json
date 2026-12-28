@@ -1,9 +1,9 @@
 {
   "version": 2,
   "method": "Rendered by scripts/marketing/render-homepage-images.mjs: the app's own panels fed by committed fixtures that the production meter pipeline measured offline, in headless Chromium.",
-  "renderedAt": "2026-12-27T12:47:21.123Z",
-  "commit": "3c16d9bc2d69267891f3843a7b659b27f385a923",
-  "chromium": "160.0.8195.19",
+  "renderedAt": "2026-12-28T09:55:10.370Z",
+  "commit": "ee1bbb7ab6d3230800efdb3ca10e87b5c27ccf78",
+  "chromium": "161.0.8219.4",
   "recipe": "scripts/marketing/recipes/homepage-images.json",
   "recipeSha256": "8e493b8075e1b37a652c7f4507f1d693571528ee111d44fef8b4756c09897afa",
   "fixtureSha256": {
@@ -16,6 +16,6 @@
   "interfaceSize": "default",
   "width": 1600,
   "height": 1000,
-  "rawSha256": "00db9c0895e6901be1afe1cc5c3f54d2d49ac13cfd6c60b5113a66756a7b8978",
-  "sha256": "e648ec6adcbebc0e28f097dcbb598338acd5f822c98b7885d23c7e34560191e4"
+  "rawSha256": "c48443a133c705aa6a68bc1880863865fe5503324f76bb502378fd624412b163",
+  "sha256": "fc3c6694bd985a9f008f09ded941d2dee4097e36bade45669d91eb0c9c3f5e6a"
 }
