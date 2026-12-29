@@ -31,8 +31,14 @@ it("retains original and revised preview paths while rendering the latest revisi
     await buildSharesetsSite({
       catalogueDirectory: root,
       outputDirectory,
+      siteDirectory: root,
       manifest: { listings: [listing], modules: {}, stats: {} },
     });
+    for (const icon of ["apple-touch-icon.png", "app-icon.svg"]) {
+      expect(await readFile(join(root, "assets", icon))).toEqual(
+        await readFile(join("website/assets", icon)),
+      );
+    }
     const filePath = "files/theme/included";
     expect(await readFile(join(outputDirectory, "themes/theme/index.html"), "utf8"))
       .toContain(`/sharesets/${filePath}/previews/r1/${id}.png`);

@@ -40,6 +40,8 @@ const PRESET_PREVIEW_LABELS = {
 };
 
 const SHARESETS_SITE_ASSETS = [
+  "app-icon.svg",
+  "apple-touch-icon.png",
   "sharesets.css",
   "sharesets.js",
   "sharesets-detail.css",
