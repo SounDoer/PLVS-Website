@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { assertSafeWebsiteOutput, validateWebsite } from "./validate-website.mjs";
+import { renderChapter } from "./build-user-docs.mjs";
 
 const temporaryDirectories = [];
 
@@ -62,6 +63,23 @@ describe("assembled website validation", () => {
     const root = fixture();
     writeFileSync(join(root, "index.html"), '<img src="/assets/missing.png">');
     await expect(validateWebsite(root)).rejects.toThrow("index.html -> /assets/missing.png");
+  });
+
+  it("resolves a guide chapter's local headings and preserves explicit support IDs", async () => {
+    const root = fixture();
+    const chapter = renderChapter(
+      '[Setup](#first-installation) [Help](#usb)\n\n## First installation\n\n<span id="usb"></span>',
+      "hardware-display", ["hardware-display"], "a".repeat(40),
+    );
+    expect(chapter).toContain('href="#hardware-display-first-installation"');
+    expect(chapter).toContain('href="#usb"');
+    writeFileSync(join(root, "docs", "index.html"), chapter);
+    writeFileSync(join(root, "index.html"), '<a href="/docs/#hardware-display-first-installation">Setup</a>');
+    await expect(validateWebsite(root)).resolves.toMatchObject({ htmlPageCount: 4 });
+    writeFileSync(join(root, "docs", "index.html"), '<a href="#first-installation">Setup</a>');
+    const result = validateWebsite(root);
+    await expect(result).rejects.toThrow("index.html -> #first-installation");
+    await expect(result).rejects.toThrow("index.html -> /docs/#hardware-display-first-installation");
   });
 
   it("checks each responsive candidate, including picture sources", async () => {

@@ -57,6 +57,10 @@ export function readChapters(guideDirectory) {
  * level. Heading ids carry the chapter slug, because chapters share headings such as "Limits".
  */
 export function renderChapter(markdown, slug, chapterSlugs, productSha, standalone = false) {
+  // Explicit anchors are stable links used by the app. Only generated headings get a prefix.
+  const explicitIds = new Set(
+    [...markdown.matchAll(/<span\s+id=["']([^"']+)["']/gi)].map((match) => match[1]),
+  );
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth }) {
@@ -69,7 +73,10 @@ export function renderChapter(markdown, slug, chapterSlugs, productSha, standalo
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
-        return `<a href="${escapeHtml(resolveHref(href, chapterSlugs, productSha, slug))}"${titleAttr}>${text}</a>`;
+        const target = href.startsWith("#") && href.length > 1 && !explicitIds.has(href.slice(1))
+          ? `#${slug}-${href.slice(1)}`
+          : resolveHref(href, chapterSlugs, productSha, slug);
+        return `<a href="${escapeHtml(target)}"${titleAttr}>${text}</a>`;
       },
     },
   });

@@ -90,14 +90,9 @@
           margin: 0;
         }
 
-        /* Two rows keep the copy within the image height beside it. */
         .hero-copy .hero-actions {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .hero-actions .hero-primary {
-          grid-column: 1 / -1;
+          grid-template-columns: minmax(0, 1fr);
         }
       }
 
@@ -204,6 +199,7 @@
         margin: 0;
         color: var(--color-muted);
         font-size: var(--text-small);
+        line-height: var(--leading-compact);
         font-weight: var(--weight-medium);
       }
 
@@ -439,10 +435,22 @@
         line-height: var(--leading-compact);
       }
 
+      .platform-card p {
+        margin: var(--space-3) 0 0;
+      }
+
       .platform-actions {
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-3);
+      }
+
+      .platform-actions .btn {
+        max-width: 100%;
+        padding-inline: var(--space-2);
+        white-space: normal;
+        text-align: center;
+        line-height: var(--leading-compact);
       }
 
       .portable-link {
@@ -550,10 +558,6 @@
           margin-top: var(--space-6);
         }
 
-        .hero-note {
-          display: none;
-        }
-
         .btn {
           width: 100%;
         }
@@ -574,7 +578,7 @@
 
         .platform-actions {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
 
         .portable-link {
@@ -631,6 +635,11 @@
       .subscribe-form {
         display: flex;
         gap: var(--space-3);
+      }
+      @media (max-width: 420px) {
+        .subscribe-form {
+          flex-direction: column;
+        }
       }
       .subscribe-form input[type="email"] {
         flex: 1;
@@ -714,17 +723,8 @@
               A desktop companion that keeps your audio's level, shape, and movement in view.
             </p>
             <div class="hero-actions" id="hero-actions">
-              <a
-                class="btn btn-primary hero-primary"
-                href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
-                >Download for Windows</a
-              >
-              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
-                >macOS</a
-              >
-              <a class="btn btn-secondary" href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener"
-                >Linux</a
-              >
+              <a class="btn btn-primary" href="#download">Desktop Downloads</a>
+              <span class="hero-note">Windows, macOS and Linux</span>
             </div>
           </div>
           <figure class="shot hero-shot has-image">
@@ -912,7 +912,7 @@
                       assets/homepage/multichannel.webp        1590w
                     "
                     sizes="(max-width: 920px) calc(100vw - 48px), (max-width: 1228px) calc((100vw - 72px) * 0.64), 740px"
-                    alt="A 7.1.4 workspace with twelve level meters, waveforms and nine Stats metrics. Integrated and True Peak Max fail the adjacent Profile; Momentary Max, Short-term Max and Integrated Dynamics show warnings."
+                    alt="A 7.1.4 workspace with twelve level meters, waveforms and nine Stats metrics. True Peak Max fails at −0.9 dBTP. Loudness Range shows a warning at 17.0 LU."
                     width="1590"
                     height="795"
                     loading="lazy"
@@ -1015,10 +1015,14 @@
               rel="noopener"
               >Latest release</a
             >
+            <a class="download-version" href="docs/#getting-started">Installation Guide</a>
           </div>
 
           <div class="platform-grid" id="platform-grid">
-            <!-- Populated from the selected release by the script below -->
+            <p>
+              Windows 10 / 11 x64 (unsigned), macOS 14.2+ on Apple Silicon or Ubuntu 24.04 x86_64.
+              <a href="https://github.com/SounDoer/PLVS/releases" target="_blank" rel="noopener">View Releases</a>
+            </p>
           </div>
 
           <section class="subscribe" id="subscribe" aria-label="Newsletter subscription">
@@ -1026,9 +1030,15 @@
               <h2>Keep up with PLVS.</h2>
             </div>
             <div class="subscribe-fields">
-              <form class="subscribe-form" id="subscribe-form">
+              <form
+                class="subscribe-form"
+                id="subscribe-form"
+                method="post"
+                action="https://list.plvs.soundoer.com/subscribe"
+              >
                 <input
                   type="email"
+                  disabled
                   name="email"
                   required
                   placeholder="you@example.com"
@@ -1037,15 +1047,18 @@
                 <div class="subscribe-honeypot" aria-hidden="true">
                   <label
                     >Leave this empty<input
+                      disabled
                       type="text"
                       name="website"
                       tabindex="-1"
                       autocomplete="off"
                   /></label>
                 </div>
-                <button type="submit">Subscribe</button>
+                <button type="submit" disabled>Subscribe</button>
               </form>
-              <p class="subscribe-status" id="subscribe-status" role="status"></p>
+              <p class="subscribe-status" id="subscribe-status" role="status">
+                Enable JavaScript to subscribe.
+              </p>
             </div>
           </section>
           <script>
@@ -1057,7 +1070,7 @@
                 event.preventDefault();
                 status.textContent = "Sending...";
                 var data = new FormData(form);
-                fetch("https://list.plvs.soundoer.com/subscribe", {
+                fetch(form.action, {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
@@ -1075,6 +1088,8 @@
                     status.textContent = err.message;
                   });
               });
+              for (const field of form.elements) field.disabled = false;
+              status.textContent = "";
             })();
           </script>
           <footer class="footer">
@@ -1103,42 +1118,32 @@
           versionLink.textContent = release.tag;
           versionLink.href = `${RELEASES_URL}/tag/${release.tag}`;
         }
-        renderHeroActions(release?.urls ?? {});
-        renderPlatformCards(release?.urls ?? {});
+        const platform = desktopPlatform();
+        renderPlatformCards(release?.urls ?? {}, platform);
+        if (!platform || !release) return;
+        const download = document.querySelector("#platform-grid .btn-primary");
+        const hero = document.getElementById("hero-actions");
+        const other = hero.querySelector("a");
+        other.className = "btn btn-secondary";
+        other.textContent = "All Downloads";
+        hero.prepend(download.cloneNode(true));
+        hero.querySelector(".hero-note").textContent =
+          download.closest(".platform-card").querySelector(".platform-os-tag").textContent;
       }
 
-      function isMacPlatform() {
-        return /Mac/.test(navigator.platform) || /Mac/.test(navigator.userAgent);
+      function desktopPlatform() {
+        const { platform, userAgent, maxTouchPoints } = navigator;
+        if (/Android|iPhone|iPad|iPod|Mobile|CrOS/i.test(userAgent)) return null;
+        // iPadOS can report a desktop Mac platform.
+        if (/^Mac/.test(platform)) return maxTouchPoints > 1 ? null : "mac";
+        if (/^Win(32|64)$/.test(platform)) return "windows";
+        if (platform === "Linux x86_64") return "linux";
+        return null;
       }
 
-      function isLinuxPlatform() {
-        return /Linux/.test(navigator.platform) && !/Android/.test(navigator.userAgent);
-      }
-
-      function renderHeroActions(urls) {
-        const isMac = isMacPlatform();
-        const isLinux = !isMac && isLinuxPlatform();
-        const platforms = [
-          { id: "windows", name: "Windows", url: urls.winInstall },
-          { id: "mac", name: "macOS", url: urls.mac },
-          { id: "linux", name: "Linux", url: urls.linux },
-        ];
-        const currentId = isMac ? "mac" : isLinux ? "linux" : "windows";
-        const current = platforms.find((platform) => platform.id === currentId);
-        const others = platforms.filter((platform) => platform !== current);
-        // The visitor's platform gets the full label; the others share the second row.
-        document.getElementById("hero-actions").innerHTML = [
-          `<a class="btn btn-primary hero-primary" href="${current.url || RELEASES_URL}" target="_blank" rel="noopener">Download for ${current.name}</a>`,
-          ...others.map(
-            (platform) =>
-              `<a class="btn btn-secondary" href="${platform.url || RELEASES_URL}" target="_blank" rel="noopener">${platform.name}</a>`
-          ),
-        ].join("");
-      }
-
-      function renderPlatformCards(urls) {
-        const isMac = isMacPlatform();
-        const isLinux = !isMac && isLinuxPlatform();
+      function renderPlatformCards(urls, platform) {
+        const isMac = platform === "mac";
+        const isLinux = platform === "linux";
         const winInstallUrl = urls.winInstall || RELEASES_URL;
         const winPortableUrl = urls.winPortable || RELEASES_URL;
         const macUrl = urls.mac || RELEASES_URL;
@@ -1152,12 +1157,13 @@
       <div class="platform-card windows-card">
         <div class="platform-header">
           <span class="platform-name">Windows</span>
-          <span class="platform-os-tag">Windows 10 / 11 · x64</span>
+          <span class="platform-os-tag">Windows 10 / 11 · x64 · Unsigned</span>
         </div>
         <div class="platform-actions">
-          <a class="btn ${!isMac && !isLinux ? "btn-primary" : "btn-secondary"}" href="${winInstallUrl}" target="_blank" rel="noopener">${winInstallLabel}</a>
+          <a class="btn ${platform === "windows" ? "btn-primary" : "btn-secondary"}" href="${winInstallUrl}" target="_blank" rel="noopener">${winInstallLabel}</a>
           <a class="portable-link" href="${winPortableUrl}" target="_blank" rel="noopener">${winPortableLabel}</a>
         </div>
+        <p class="platform-os-tag">SmartScreen may warn on first run.</p>
       </div>`;
 
         const macCard = `

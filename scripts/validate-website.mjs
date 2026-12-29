@@ -114,10 +114,13 @@ export async function validateWebsite(directory) {
   }
 
   const missing = [];
+  const pageIds = new Map();
+  const fragments = [];
   const htmlFiles = files.filter((path) => path.endsWith(".html"));
   for (const htmlPath of htmlFiles) {
     const html = await readFile(htmlPath, "utf8");
     const document = new JSDOM(html).window.document;
+    pageIds.set(htmlPath, new Set([...document.querySelectorAll("[id]")].map((node) => node.id)));
     for (const link of document.querySelectorAll("a[href]")) {
       const href = link.getAttribute("href");
       if (
@@ -140,8 +143,22 @@ export async function validateWebsite(directory) {
       const target = localTarget(root, htmlPath, rawTarget);
       if (target && !(await resolvesTarget(target, rawTarget))) {
         missing.push(`${relative(root, htmlPath)} -> ${rawTarget}`);
+        continue;
+      }
+      const hash = rawTarget.indexOf("#");
+      if (hash >= 0 && hash < rawTarget.length - 1 && (target || hash === 0)) {
+        const page = target ?? htmlPath;
+        fragments.push({
+          page: extname(page) ? page : join(page, "index.html"),
+          id: decodeURIComponent(rawTarget.slice(hash + 1)),
+          source: `${relative(root, htmlPath)} -> ${rawTarget}`,
+        });
       }
     }
+  }
+  for (const { page, id, source } of fragments) {
+    const ids = pageIds.get(page);
+    if (ids && !ids.has(id)) missing.push(source);
   }
   if (missing.length > 0) {
     throw new Error(`Website output has missing local references:\n${missing.join("\n")}`);
