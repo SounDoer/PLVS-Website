@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 import { Marked } from "marked";
+import { JSDOM } from "jsdom";
 
 import { pageNavigation } from "./site-components.mjs";
 import { externalLinks } from "./external-links.mjs";
@@ -56,11 +57,8 @@ export function readChapters(guideDirectory) {
  * A chapter's `# Title` becomes the section heading and every heading below it moves down one
  * level. Heading ids carry the chapter slug, because chapters share headings such as "Limits".
  */
-export function renderChapter(markdown, slug, chapterSlugs, productSha, standalone = false) {
-  // Explicit anchors are stable links used by the app. Only generated headings get a prefix.
-  const explicitIds = new Set(
-    [...markdown.matchAll(/<span\s+id=["']([^"']+)["']/gi)].map((match) => match[1]),
-  );
+function renderSection(markdown, slug, standalone) {
+  const headings = new Map();
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth }) {
@@ -68,33 +66,44 @@ export function renderChapter(markdown, slug, chapterSlugs, productSha, standalo
         const text = this.parser.parseInline(tokens);
         if (depth === 1) return `<h2>${text}</h2>\n`;
         const level = Math.min(depth + (standalone ? 0 : 1), 6);
-        return `<h${level} id="${slug}-${slugify(text)}">${text}</h${level}>\n`;
-      },
-      link({ href, title, tokens }) {
-        const text = this.parser.parseInline(tokens);
-        const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
-        const target = href.startsWith("#") && href.length > 1 && !explicitIds.has(href.slice(1))
-          ? `#${slug}-${href.slice(1)}`
-          : resolveHref(href, chapterSlugs, productSha, slug);
-        return `<a href="${escapeHtml(target)}"${titleAttr}>${text}</a>`;
+        const fragment = slugify(text);
+        const id = `${slug}-${fragment}`;
+        headings.set(fragment, id);
+        return `<h${level} id="${id}">${text}</h${level}>\n`;
       },
     },
   });
-  return `<section class="docs-section" id="${slug}">\n${externalLinks(marked.parse(markdown))}</section>`;
+  const body = JSDOM.fragment("").ownerDocument.createElement("section");
+  body.className = "docs-section";
+  body.id = slug;
+  body.innerHTML = "\n" + marked.parse(markdown);
+  // Existing targets, including explicit HTML anchors, take precedence.
+  headings.delete(slug);
+  for (const element of body.querySelectorAll("[id]")) headings.delete(element.id);
+  return { body, headings };
 }
 
-function resolveHref(href, chapterSlugs, productSha, slug) {
+function resolveHref(href, sections, productSha, slug) {
+  const target = (name, fragment) => sections.get(name)?.headings.get(fragment) ?? fragment;
+  if (href.startsWith("#")) return "#" + target(slug, href.slice(1));
   const match = /^([^/:#]+)\.md(?:#(.+))?$/.exec(href);
   if (!match) return href;
   const [, name, fragment] = match;
-  if (name === "troubleshooting" && chapterSlugs.includes(name)) {
-    return TROUBLESHOOTING_PATH + (fragment ? `#${fragment}` : "");
-  }
-  if (chapterSlugs.includes(name)) {
+  if (sections.has(name)) {
+    const anchor = fragment ? "#" + target(name, fragment) : "";
+    if (name === "troubleshooting") return TROUBLESHOOTING_PATH + anchor;
     const base = slug === "troubleshooting" ? "/docs/" : "";
-    return base + (fragment ? `#${name}-${fragment}` : `#${name}`);
+    return base + (anchor || `#${name}`);
   }
   return `https://github.com/SounDoer/PLVS/blob/${productSha}/docs/user/${name}.md${fragment ? `#${fragment}` : ""}`;
+}
+
+function linkedSection(sections, slug, productSha) {
+  const { body } = sections.get(slug);
+  for (const link of body.querySelectorAll("a[href]")) {
+    link.setAttribute("href", resolveHref(link.getAttribute("href"), sections, productSha, slug));
+  }
+  return externalLinks(body.outerHTML);
 }
 
 export function buildDocsPage({ root, guideDirectory, productSha, troubleshooting = false }) {
@@ -110,17 +119,13 @@ export function buildDocsPage({ root, guideDirectory, productSha, troubleshootin
       return `<a href="${troubleshooting ? "/docs/" : ""}#${slug}">${escapeHtml(title)}</a>`;
     })
     .join("\n        ");
+  // Resolve forward references against the destination, including the separate help page.
+  const sections = new Map(chapters.map(({ slug, file }) => [
+    slug, renderSection(readFileSync(join(guideDirectory, file), "utf8"), slug, slug === "troubleshooting"),
+  ]));
   const content = chapters
     .filter(({ slug }) => (slug === "troubleshooting") === troubleshooting)
-    .map(({ slug, file }) =>
-      renderChapter(
-        readFileSync(join(guideDirectory, file), "utf8"),
-        slug,
-        slugs,
-        productSha,
-        troubleshooting,
-      ),
-    )
+    .map(({ slug }) => linkedSection(sections, slug, productSha))
     .join("\n");
   const template = readFileSync(join(root, TEMPLATE), "utf8");
   return (troubleshooting

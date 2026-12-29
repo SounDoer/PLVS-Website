@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { assertSafeWebsiteOutput, validateWebsite } from "./validate-website.mjs";
-import { renderChapter } from "./build-user-docs.mjs";
+import { buildDocsPage } from "./build-user-docs.mjs";
 
 const temporaryDirectories = [];
 
@@ -22,6 +22,21 @@ function fixture() {
   writeFileSync(join(root, "privacy", "index.html"), '<img src="/assets/site-tokens.css">');
   writeFileSync(join(root, "sharesets", "index.html"), '<a href="/">Home</a>');
   return root;
+}
+
+function guideFixture(chapters) {
+  const root = mkdtempSync(join(tmpdir(), "plvs-guide-source-"));
+  temporaryDirectories.push(root);
+  const guideDirectory = join(root, "guide");
+  mkdirSync(guideDirectory);
+  mkdirSync(join(root, "website/docs"), { recursive: true });
+  writeFileSync(join(root, "website/docs/template.html"), "<!-- USER_DOCS_CONTENT -->");
+  const index = Object.entries(chapters).map(([name, text], i) => {
+    writeFileSync(join(guideDirectory, name + ".md"), text);
+    return `${i + 1}. [${name}](${name}.md)`;
+  });
+  writeFileSync(join(guideDirectory, "README.md"), "## Chapters\n" + index.join("\n"));
+  return { root, guideDirectory, productSha: "a".repeat(40) };
 }
 
 afterEach(() => {
@@ -67,10 +82,9 @@ describe("assembled website validation", () => {
 
   it("resolves a guide chapter's local headings and preserves explicit support IDs", async () => {
     const root = fixture();
-    const chapter = renderChapter(
-      '[Setup](#first-installation) [Help](#usb)\n\n## First installation\n\n<span id="usb"></span>',
-      "hardware-display", ["hardware-display"], "a".repeat(40),
-    );
+    const chapter = buildDocsPage(guideFixture({
+      "hardware-display": '[Setup](#first-installation) [Help](#usb)\n\n## First installation\n\n<span id="usb"></span>',
+    }));
     expect(chapter).toContain('href="#hardware-display-first-installation"');
     expect(chapter).toContain('href="#usb"');
     writeFileSync(join(root, "docs", "index.html"), chapter);
@@ -80,6 +94,29 @@ describe("assembled website validation", () => {
     const result = validateWebsite(root);
     await expect(result).rejects.toThrow("index.html -> #first-installation");
     await expect(result).rejects.toThrow("index.html -> /docs/#hardware-display-first-installation");
+  });
+
+  it("resolves chapter roots, explicit anchors and generated headings on the destination page", () => {
+    const options = guideFixture({
+      start: [
+        "# Start", "[Home](#start) [Explicit](#audio) [Existing](#start-options)",
+        '<a class="support" id="audio"></a>', "## Options",
+        "[Setup](troubleshooting.md#first-installation) [USB](troubleshooting.md#usb)",
+      ].join("\n\n"),
+      troubleshooting: [
+        "# Troubleshooting", "## First installation", '<span class="target" id="usb"></span>',
+        "[Audio](start.md#audio) [Options](start.md#options)",
+      ].join("\n\n"),
+    });
+    const guide = buildDocsPage(options);
+    expect(guide).toContain('href="#start"');
+    expect(guide).toContain('href="#audio"');
+    expect(guide).toContain('href="#start-options"');
+    expect(guide).toContain('href="/docs/troubleshooting/#troubleshooting-first-installation"');
+    expect(guide).toContain('href="/docs/troubleshooting/#usb"');
+    const help = buildDocsPage({ ...options, troubleshooting: true });
+    expect(help).toContain('href="/docs/#audio"');
+    expect(help).toContain('href="/docs/#start-options"');
   });
 
   it("checks each responsive candidate, including picture sources", async () => {
