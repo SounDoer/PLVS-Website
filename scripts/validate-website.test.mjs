@@ -102,6 +102,7 @@ describe("assembled website validation", () => {
         "# Start", "[Home](#start) [Explicit](#audio) [Existing](#start-options)",
         '<a class="support" id="audio"></a>', "## Options",
         "[Setup](troubleshooting.md#first-installation) [USB](troubleshooting.md#usb)",
+        "[Encoded](troubleshooting.md#first%2Dinstallation) [Explicit](#%61udio)",
       ].join("\n\n"),
       troubleshooting: [
         "# Troubleshooting", "## First installation", '<span class="target" id="usb"></span>',
@@ -114,6 +115,8 @@ describe("assembled website validation", () => {
     expect(guide).toContain('href="#start-options"');
     expect(guide).toContain('href="/docs/troubleshooting/#troubleshooting-first-installation"');
     expect(guide).toContain('href="/docs/troubleshooting/#usb"');
+    expect(guide).toContain('href="/docs/troubleshooting/#troubleshooting-first-installation">Encoded');
+    expect(guide).toContain('href="#%61udio"');
     const help = buildDocsPage({ ...options, troubleshooting: true });
     expect(help).toContain('href="/docs/#audio"');
     expect(help).toContain('href="/docs/#start-options"');

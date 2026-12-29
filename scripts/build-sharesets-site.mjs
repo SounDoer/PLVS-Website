@@ -361,6 +361,7 @@ async function gateSharesetsNavigation(siteDirectory, visible) {
     join("accuracy", "macos", "index.html"),
     join("accuracy", "linux", "index.html"),
     join("docs", "index.html"),
+    join("docs", "troubleshooting", "index.html"),
     join("privacy", "index.html"),
   ]) {
     const path = join(siteDirectory, relativePath);

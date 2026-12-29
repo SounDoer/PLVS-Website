@@ -84,7 +84,9 @@ function renderSection(markdown, slug, standalone) {
 }
 
 function resolveHref(href, sections, productSha, slug) {
-  const target = (name, fragment) => sections.get(name)?.headings.get(fragment) ?? fragment;
+  // Match the browser's decoded target, keeping explicit links byte-for-byte.
+  const target = (name, fragment) =>
+    sections.get(name)?.headings.get(decodeURIComponent(fragment)) ?? fragment;
   if (href.startsWith("#")) return "#" + target(slug, href.slice(1));
   const match = /^([^/:#]+)\.md(?:#(.+))?$/.exec(href);
   if (!match) return href;

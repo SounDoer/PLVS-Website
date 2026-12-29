@@ -1,9 +1,32 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 
 import { buildSharesetsSite } from "./build-sharesets-site.mjs";
+import { pageNavigation } from "./site-components.mjs";
+
+it.each([false, true])("matches troubleshooting navigation to catalogue visibility (%s)", async (visible) => {
+  const root = await mkdtemp(join(tmpdir(), "plvs-navigation-"));
+  try {
+    const help = join(root, "docs", "troubleshooting");
+    await mkdir(help, { recursive: true });
+    const page = join(help, "index.html");
+    await writeFile(page, pageNavigation("docs"));
+    const entries = visible ? [{ id: "x", slug: "x", type: "themes", title: "Test",
+      summary: "Test", descriptionMarkdown: "Test", tags: [], references: [], releases: [],
+      included: { metadata: { facets: {}, dependencies: [], content: { summary: {} } }, previews: [] } }] : [];
+    await buildSharesetsSite({
+      catalogueDirectory: root, siteDirectory: root, outputDirectory: join(root, "sharesets"),
+      manifest: { listings: entries, modules: {}, stats: {} },
+    });
+    const html = await readFile(page, "utf8");
+    expect(html.includes('href="/sharesets/"')).toBe(visible);
+    expect(html).not.toContain("SHARESETS_NAV_START");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 it("retains original and revised preview paths while rendering the latest revision", async () => {
   const root = await mkdtemp(join(tmpdir(), "plvs-site-preview-"));
