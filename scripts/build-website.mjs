@@ -15,10 +15,15 @@ import { buildSharesetsSite } from "./build-sharesets-site.mjs";
 import { buildDocsPage } from "./build-user-docs.mjs";
 import { buildAccuracyPages } from "./build-accuracy.mjs";
 import { externalLinks } from "./external-links.mjs";
+import { withSiteBrand } from "./site-components.mjs";
 import {
   assertSafeWebsiteOutput,
   validateWebsite,
 } from "./validate-website.mjs";
+
+function writePage(path, html) {
+  return writeFile(path, withSiteBrand(html));
+}
 
 async function removeSourceOnlyFiles(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -160,9 +165,14 @@ export async function buildWebsite({
   try {
     await cp(website, staging, { recursive: true });
     await removeSourceOnlyFiles(staging);
+    // Share the approved screenshot without publishing the source directory.
+    await cp(
+      join(staging, "assets", "raw", "landing-hero.png"),
+      join(staging, "assets", "landing-hero.png"),
+    );
     await rm(join(staging, "assets", "raw"), { recursive: true, force: true });
     const homepage = join(staging, "index.html");
-    await writeFile(
+    await writePage(
       homepage,
       pinHomepageRelease(await readFile(homepage, "utf8"), manifest),
     );
@@ -178,14 +188,14 @@ export async function buildWebsite({
       manifest,
     );
     await rm(join(accuracy, "template.html"));
-    await writeFile(join(accuracy, "index.html"), pages.report);
+    await writePage(join(accuracy, "index.html"), pages.report);
     for (const [platform, html] of Object.entries(pages.additional ?? {})) {
       const directory = join(accuracy, platform);
       await mkdir(directory);
-      await writeFile(join(directory, "index.html"), html);
+      await writePage(join(directory, "index.html"), html);
     }
     await mkdir(join(staging, "docs"), { recursive: true });
-    await writeFile(
+    await writePage(
       join(staging, "docs", "index.html"),
       buildDocsPage({ root, guideDirectory, productSha: manifest.productSha }),
     );
@@ -198,7 +208,7 @@ export async function buildWebsite({
     if (troubleshooting) {
       const directory = join(staging, "docs", "troubleshooting");
       await mkdir(directory, { recursive: true });
-      await writeFile(join(directory, "index.html"), troubleshooting);
+      await writePage(join(directory, "index.html"), troubleshooting);
     }
     const policyPage = join(staging, "privacy", "index.html");
     const policyTemplate = await readFile(policyPage, "utf8");
@@ -215,7 +225,7 @@ export async function buildWebsite({
     ) {
       throw new Error("Privacy page requires exactly one reviewed policy body");
     }
-    await writeFile(
+    await writePage(
       policyPage,
       policyTemplate.replace(policyPlaceholder, () => externalLinks(policyBody)),
     );

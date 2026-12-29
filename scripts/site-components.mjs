@@ -5,6 +5,26 @@ export const escapeHtml = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+// Each renderer has already escaped its title. Reuse it without parsing or
+// serializing the body, which can contain reviewed HTML and inline scripts.
+export function withSiteBrand(html) {
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  if (!title || !html.includes("</head>")) throw new Error("Missing page title or head");
+  const image = "https://plvs.soundoer.com/assets/landing-hero.png";
+  const alt = "PLVS monitoring a 7.1.4 mix in real time";
+  return html.replace("</head>", () => `  <link rel="icon" type="image/svg+xml" href="/assets/app-icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <meta property="og:site_name" content="PLVS" />
+    <meta property="og:title" content="${title.replaceAll('"', "&quot;")}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:alt" content="${alt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${image}" />
+    <meta name="twitter:image:alt" content="${alt}" />
+  </head>`);
+}
+
 export function siteNavigation(active = "sharesets") {
   const links = [
     ["sharesets", "/sharesets/", "Sharesets"],

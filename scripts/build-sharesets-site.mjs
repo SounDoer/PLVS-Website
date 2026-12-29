@@ -5,6 +5,7 @@ import { marked } from "marked";
 import { externalLinks } from "./external-links.mjs";
 import {
   escapeHtml,
+  withSiteBrand,
   siteNavigation,
   resourceCard,
   profilePreview,
@@ -70,7 +71,7 @@ export function previewLabel(preview) {
 }
 
 function page(title, description, body, { browse = false } = {}) {
-  return `<!doctype html>
+  return withSiteBrand(`<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -88,7 +89,7 @@ function page(title, description, body, { browse = false } = {}) {
     <footer><a href="/">Back to PLVS</a></footer>
   </body>
 </html>
-`;
+`);
 }
 
 function typeNav(active = null) {
