@@ -1,7 +1,7 @@
 # Website design foundations
 
-The website is a static site. Its design system is independent of the desktop application's
-runtime Theme tokens described in `design-tokens.md`.
+The static website owns its design system. The [Desktop Design System](https://github.com/SounDoer/PLVS/blob/main/docs/design-system/README.md)
+documents the application's separate runtime theme.
 
 ## Shared source
 
